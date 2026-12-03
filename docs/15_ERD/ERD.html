@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><title>DAILY STUDY 파일럿 ERD</title>
+<style>
+body{margin:0;font-family:"Pretendard","Malgun Gothic",sans-serif;color:#1f2937;background:#f8fafc}
+header{position:sticky;top:0;background:#1e3a5f;color:#fff;padding:12px 24px;display:flex;gap:24px;align-items:center;z-index:2}
+header h1{font-size:18px;margin:0} header a{color:#cfe0f5;text-decoration:none;font-size:14px} header a:hover{color:#fff}
+main{padding:16px 24px 64px} section{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px 20px;margin-bottom:24px}
+h2{margin:0 0 8px;font-size:20px;color:#1e3a5f} h3{margin:24px 0 4px;font-size:15px} p{margin:4px 0;font-size:13px;color:#475569}
+.mm{cursor:zoom-in;overflow:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff;padding:8px;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:6px} th,td{border:1px solid #e2e8f0;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9} .m{font-family:Consolas,monospace} .k{font-weight:700;color:#b45309} .ix{font-family:Consolas,monospace;font-size:12px}
+.legend{font-size:13px;line-height:1.7}
+</style></head><body>
+<header><h1>DAILY STUDY 파일럿 ERD (논리·물리)</h1><a href="#OVERVIEW">전체 개요</a><a href="#ACCOUNT">계정·권한</a><a href="#CONTENT">학습 콘텐츠</a><a href="#SCHEDULE">스케줄</a><a href="#ATTEMPT">풀이 기록</a><a href="#OPERATION">운영</a></header>
+<main>
+<section class="legend"><h2>표기 규칙</h2>
+엔터티 = <b>논리명 (물리 테이블명)</b> · 속성 = <b>타입 물리 컬럼명 키 "논리명"</b>(NULL 허용은 "· NULL") · PK 기본키 / FK 외래키 / UK 유일키 ·
+실선 = FK 관계, 점선 = FK 없는 논리 관계 · 영문은 모두 대문자 ·
+공통 컬럼 CREATED_AT, UPDATED_AT, CREATED_BY, UPDATED_BY는 생략(DDL.sql에 포함) · 그림을 누르면 실제 크기 ↔ 화면 맞춤 전환</section>
+<section id="OVERVIEW"><h2>1. 전체 개요 (논리)</h2><p>엔터티 30개. 관리자 참조 관계는 영역별 상세에만 표시</p><div class="mm"><pre class="mermaid">erDiagram
+    USER[&quot;사용자 (USER)&quot;]
+    STUDENT_PROFILE[&quot;학생 프로필 (STUDENT_PROFILE)&quot;]
+    STUDENT_COURSE[&quot;수강 과목 (STUDENT_COURSE)&quot;]
+    GUARDIAN_LINK[&quot;보호자 연결 (GUARDIAN_LINK)&quot;]
+    LINK_CODE[&quot;연결 코드 (LINK_CODE)&quot;]
+    MENU[&quot;메뉴 (MENU)&quot;]
+    ROLE_MENU_PERMISSION[&quot;역할별 메뉴 권한 (ROLE_MENU_PERMISSION)&quot;]
+    COMMON_CODE_GROUP[&quot;공통코드 그룹 (COMMON_CODE_GROUP)&quot;]
+    COMMON_CODE[&quot;공통코드 (COMMON_CODE)&quot;]
+    SUBJECT[&quot;과목 (SUBJECT)&quot;]
+    TEXTBOOK[&quot;교과서 (TEXTBOOK)&quot;]
+    CHAPTER[&quot;챕터 (CHAPTER)&quot;]
+    CONTENT_PACKAGE[&quot;콘텐츠 묶음 (CONTENT_PACKAGE)&quot;]
+    MATERIAL[&quot;학습자료 (MATERIAL)&quot;]
+    QUESTION[&quot;문항 (QUESTION)&quot;]
+    QUESTION_CHOICE[&quot;선택지 (QUESTION_CHOICE)&quot;]
+    ATTACHMENT[&quot;첨부파일 (ATTACHMENT)&quot;]
+    CONTENT_REVIEW[&quot;검수 이력 (CONTENT_REVIEW)&quot;]
+    AI_GENERATION_JOB[&quot;AI 생성 작업 (AI_GENERATION_JOB)&quot;]
+    SCHEDULE_DAY[&quot;일일 스케줄 (SCHEDULE_DAY)&quot;]
+    SCHEDULE_ITEM[&quot;스케줄 항목 (SCHEDULE_ITEM)&quot;]
+    HOLIDAY[&quot;공휴일 (HOLIDAY)&quot;]
+    STUDENT_EVENT[&quot;학생 일정 (STUDENT_EVENT)&quot;]
+    SCHEDULE_OVERRIDE[&quot;개인 학습일 조정 (SCHEDULE_OVERRIDE)&quot;]
+    QUIZ_ATTEMPT[&quot;풀이 (QUIZ_ATTEMPT)&quot;]
+    ATTEMPT_ANSWER[&quot;문항 응답 (ATTEMPT_ANSWER)&quot;]
+    SERVICE_SETTING[&quot;서비스 설정 (SERVICE_SETTING)&quot;]
+    SETTING_HISTORY[&quot;설정 변경 이력 (SETTING_HISTORY)&quot;]
+    NOTICE[&quot;공지 (NOTICE)&quot;]
+    AUDIT_LOG[&quot;감사 로그 (AUDIT_LOG)&quot;]
+    USER ||--o| STUDENT_PROFILE : &quot;프로필&quot;
+    USER ||--o{ STUDENT_COURSE : &quot;수강&quot;
+    SUBJECT ||--o{ STUDENT_COURSE : &quot;수강 과목&quot;
+    TEXTBOOK |o--o{ STUDENT_COURSE : &quot;선택 교과서&quot;
+    USER ||--o{ GUARDIAN_LINK : &quot;학생&quot;
+    USER ||--o{ GUARDIAN_LINK : &quot;학부모&quot;
+    USER ||--o| LINK_CODE : &quot;연결 코드 발급&quot;
+    MENU |o--o{ MENU : &quot;상위 메뉴&quot;
+    MENU ||--o{ ROLE_MENU_PERMISSION : &quot;권한&quot;
+    COMMON_CODE_GROUP ||--o{ COMMON_CODE : &quot;코드&quot;
+    SUBJECT ||--o{ TEXTBOOK : &quot;교과서&quot;
+    SUBJECT ||--o{ CHAPTER : &quot;챕터&quot;
+    TEXTBOOK |o--o{ CHAPTER : &quot;단원&quot;
+    CHAPTER ||--o{ CONTENT_PACKAGE : &quot;버전&quot;
+    CONTENT_PACKAGE ||--o{ MATERIAL : &quot;학습자료&quot;
+    CONTENT_PACKAGE ||--o{ QUESTION : &quot;문항&quot;
+    QUESTION ||--o{ QUESTION_CHOICE : &quot;선택지&quot;
+    MATERIAL ||..o{ ATTACHMENT : &quot;이미지&quot;
+    QUESTION ||..o{ ATTACHMENT : &quot;이미지&quot;
+    CONTENT_PACKAGE ||--o{ CONTENT_REVIEW : &quot;검수 이력&quot;
+    CHAPTER ||--o{ AI_GENERATION_JOB : &quot;AI 생성&quot;
+    CONTENT_PACKAGE |o--o{ AI_GENERATION_JOB : &quot;생성 결과&quot;
+    SCHEDULE_DAY ||--o{ SCHEDULE_ITEM : &quot;항목&quot;
+    CHAPTER ||--o{ SCHEDULE_ITEM : &quot;배정 챕터&quot;
+    CONTENT_PACKAGE ||--o{ SCHEDULE_ITEM : &quot;배정 버전&quot;
+    USER ||--o{ STUDENT_EVENT : &quot;학생 일정&quot;
+    USER ||--o{ SCHEDULE_OVERRIDE : &quot;학습일 조정&quot;
+    SCHEDULE_ITEM ||--o{ SCHEDULE_OVERRIDE : &quot;조정 대상&quot;
+    USER ||--o{ QUIZ_ATTEMPT : &quot;제출&quot;
+    CHAPTER ||--o{ QUIZ_ATTEMPT : &quot;풀이 챕터&quot;
+    CONTENT_PACKAGE ||--o{ QUIZ_ATTEMPT : &quot;제출 당시 버전&quot;
+    SCHEDULE_ITEM |o--o{ QUIZ_ATTEMPT : &quot;완료 판정&quot;
+    QUIZ_ATTEMPT |o--o{ ATTEMPT_ANSWER : &quot;응답&quot;
+    QUESTION ||--o{ ATTEMPT_ANSWER : &quot;응답 문항&quot;
+    QUESTION_CHOICE |o--o{ ATTEMPT_ANSWER : &quot;선택&quot;
+    USER ||--o{ ATTEMPT_ANSWER : &quot;응답자&quot;
+    SERVICE_SETTING ||--o{ SETTING_HISTORY : &quot;변경 이력&quot;</pre></div></section><section id="ACCOUNT"><h2>2. 계정·권한 (ACCOUNT)</h2><div class="mm"><pre class="mermaid">erDiagram
+    USER[&quot;사용자 (USER)&quot;] {
+        BIGINT USER_ID PK &quot;사용자 ID&quot;
+        VARCHAR(100) LOGIN_ID UK &quot;로그인 아이디&quot;
+        VARCHAR(255) EMAIL UK &quot;이메일&quot;
+        VARCHAR(100) PASSWORD_HASH &quot;비밀번호 해시&quot;
+        VARCHAR(50) NAME &quot;이름&quot;
+        VARCHAR(20) PHONE &quot;연락처 · NULL&quot;
+        VARCHAR(20) ROLE &quot;역할&quot;
+        VARCHAR(20) STATUS &quot;계정 상태&quot;
+        DATETIME TERMS_AGREED_AT &quot;약관 동의 일시&quot;
+        DATETIME LAST_LOGIN_AT &quot;최종 로그인 일시 · NULL&quot;
+        DATETIME WITHDRAWN_AT &quot;탈퇴 일시 · NULL&quot;
+    }
+    STUDENT_PROFILE[&quot;학생 프로필 (STUDENT_PROFILE)&quot;] {
+        BIGINT USER_ID PK, FK &quot;사용자 ID&quot;
+        DATE BIRTH_DATE &quot;생년월일&quot;
+        VARCHAR(100) SCHOOL_NAME &quot;학교명&quot;
+        VARCHAR(20) SCHOOL_LEVEL &quot;학교급&quot;
+        VARCHAR(20) GRADE &quot;학년&quot;
+    }
+    STUDENT_COURSE[&quot;수강 과목 (STUDENT_COURSE)&quot;] {
+        BIGINT STUDENT_ID PK, FK &quot;학생 ID&quot;
+        BIGINT SUBJECT_ID PK, FK &quot;과목 ID&quot;
+        BIGINT TEXTBOOK_ID FK &quot;교과서 ID · NULL&quot;
+    }
+    GUARDIAN_LINK[&quot;보호자 연결 (GUARDIAN_LINK)&quot;] {
+        BIGINT LINK_ID PK &quot;연결 ID&quot;
+        BIGINT STUDENT_ID FK, UK &quot;학생 ID&quot;
+        BIGINT PARENT_ID FK, UK &quot;학부모 ID&quot;
+        VARCHAR(20) STATUS &quot;연결 상태&quot;
+        DATETIME CONSENT_GIVEN_AT &quot;보호자 동의 일시 · NULL&quot;
+        DATETIME LINKED_AT &quot;연결 일시 · NULL&quot;
+        DATETIME UNLINKED_AT &quot;해제 일시 · NULL&quot;
+    }
+    LINK_CODE[&quot;연결 코드 (LINK_CODE)&quot;] {
+        BIGINT STUDENT_ID PK, FK &quot;학생 ID&quot;
+        CHAR(8) CODE UK &quot;연결 코드&quot;
+        DATETIME EXPIRES_AT &quot;만료 일시&quot;
+    }
+    MENU[&quot;메뉴 (MENU)&quot;] {
+        BIGINT MENU_ID PK &quot;메뉴 ID&quot;
+        VARCHAR(20) MENU_CODE UK &quot;메뉴 코드&quot;
+        BIGINT PARENT_ID FK &quot;상위 메뉴 ID · NULL&quot;
+        VARCHAR(10) AREA &quot;영역&quot;
+        VARCHAR(50) NAME &quot;메뉴명&quot;
+        VARCHAR(200) PATH &quot;경로&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+        CHAR(1) USE_YN &quot;사용 여부&quot;
+    }
+    ROLE_MENU_PERMISSION[&quot;역할별 메뉴 권한 (ROLE_MENU_PERMISSION)&quot;] {
+        VARCHAR(20) ROLE PK &quot;역할&quot;
+        BIGINT MENU_ID PK, FK &quot;메뉴 ID&quot;
+        TINYINT(1) CAN_ACCESS &quot;접근 권한&quot;
+        TINYINT(1) CAN_READ &quot;조회 권한&quot;
+        TINYINT(1) CAN_CREATE &quot;등록 권한&quot;
+        TINYINT(1) CAN_UPDATE &quot;수정 권한&quot;
+        TINYINT(1) CAN_DELETE &quot;삭제 권한&quot;
+    }
+    COMMON_CODE_GROUP[&quot;공통코드 그룹 (COMMON_CODE_GROUP)&quot;] {
+        VARCHAR(50) GROUP_CODE PK &quot;그룹 코드&quot;
+        VARCHAR(100) GROUP_NAME &quot;그룹명&quot;
+        CHAR(1) USE_YN &quot;사용 여부&quot;
+    }
+    COMMON_CODE[&quot;공통코드 (COMMON_CODE)&quot;] {
+        VARCHAR(50) GROUP_CODE PK, FK &quot;그룹 코드&quot;
+        VARCHAR(50) CODE PK &quot;코드&quot;
+        VARCHAR(100) DISPLAY_NAME &quot;표시명&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+        CHAR(1) USE_YN &quot;사용 여부&quot;
+    }
+    SUBJECT[&quot;과목 (SUBJECT)&quot;] {
+        BIGINT SUBJECT_ID PK &quot;과목 ID&quot;
+    }
+    TEXTBOOK[&quot;교과서 (TEXTBOOK)&quot;] {
+        BIGINT TEXTBOOK_ID PK &quot;교과서 ID&quot;
+    }
+    STUDENT_EVENT[&quot;학생 일정 (STUDENT_EVENT)&quot;] {
+        BIGINT EVENT_ID PK &quot;일정 ID&quot;
+    }
+    SCHEDULE_OVERRIDE[&quot;개인 학습일 조정 (SCHEDULE_OVERRIDE)&quot;] {
+        BIGINT OVERRIDE_ID PK &quot;조정 ID&quot;
+    }
+    QUIZ_ATTEMPT[&quot;풀이 (QUIZ_ATTEMPT)&quot;] {
+        BIGINT ATTEMPT_ID PK &quot;풀이 ID&quot;
+    }
+    ATTEMPT_ANSWER[&quot;문항 응답 (ATTEMPT_ANSWER)&quot;] {
+        BIGINT ANSWER_ID PK &quot;응답 ID&quot;
+    }
+    CONTENT_PACKAGE[&quot;콘텐츠 묶음 (CONTENT_PACKAGE)&quot;] {
+        BIGINT PACKAGE_ID PK &quot;콘텐츠 묶음 ID&quot;
+    }
+    CONTENT_REVIEW[&quot;검수 이력 (CONTENT_REVIEW)&quot;] {
+        BIGINT REVIEW_ID PK &quot;검수 이력 ID&quot;
+    }
+    AI_GENERATION_JOB[&quot;AI 생성 작업 (AI_GENERATION_JOB)&quot;] {
+        BIGINT JOB_ID PK &quot;작업 ID&quot;
+    }
+    SCHEDULE_DAY[&quot;일일 스케줄 (SCHEDULE_DAY)&quot;] {
+        BIGINT SCHEDULE_DAY_ID PK &quot;일일 스케줄 ID&quot;
+    }
+    SETTING_HISTORY[&quot;설정 변경 이력 (SETTING_HISTORY)&quot;] {
+        BIGINT HISTORY_ID PK &quot;이력 ID&quot;
+    }
+    AUDIT_LOG[&quot;감사 로그 (AUDIT_LOG)&quot;] {
+        BIGINT LOG_ID PK &quot;로그 ID&quot;
+    }
+    USER ||--o| STUDENT_PROFILE : &quot;프로필&quot;
+    USER ||--o{ STUDENT_COURSE : &quot;수강&quot;
+    SUBJECT ||--o{ STUDENT_COURSE : &quot;수강 과목&quot;
+    TEXTBOOK |o--o{ STUDENT_COURSE : &quot;선택 교과서&quot;
+    USER ||--o{ GUARDIAN_LINK : &quot;학생&quot;
+    USER ||--o{ GUARDIAN_LINK : &quot;학부모&quot;
+    USER ||--o| LINK_CODE : &quot;연결 코드 발급&quot;
+    MENU |o--o{ MENU : &quot;상위 메뉴&quot;
+    MENU ||--o{ ROLE_MENU_PERMISSION : &quot;권한&quot;
+    COMMON_CODE_GROUP ||--o{ COMMON_CODE : &quot;코드&quot;
+    USER ||--o{ STUDENT_EVENT : &quot;학생 일정&quot;
+    USER ||--o{ SCHEDULE_OVERRIDE : &quot;학습일 조정&quot;
+    USER ||--o{ QUIZ_ATTEMPT : &quot;제출&quot;
+    USER ||--o{ ATTEMPT_ANSWER : &quot;응답자&quot;
+    USER |o--o{ CONTENT_PACKAGE : &quot;승인자&quot;
+    USER ||--o{ CONTENT_REVIEW : &quot;처리자&quot;
+    USER ||--o{ AI_GENERATION_JOB : &quot;요청자&quot;
+    USER |o--o{ SCHEDULE_DAY : &quot;게시자&quot;
+    USER ||--o{ SETTING_HISTORY : &quot;변경자&quot;
+    USER ||--o{ AUDIT_LOG : &quot;행위자&quot;</pre></div><h3>사용자 <span class="m">USER</span></h3><p>학생·학부모·관리자 계정. 로그인 아이디는 이메일</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>사용자 ID</td><td class="m">USER_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>로그인 아이디</td><td class="m">LOGIN_ID</td><td class="m">VARCHAR(100)</td><td class="k">UK</td><td>N</td><td class="m"></td><td>이메일과 같은 값</td></tr><tr><td>이메일</td><td class="m">EMAIL</td><td class="m">VARCHAR(255)</td><td class="k">UK</td><td>N</td><td class="m"></td><td>인증·비밀번호 재설정</td></tr><tr><td>비밀번호 해시</td><td class="m">PASSWORD_HASH</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>N</td><td class="m"></td><td>BCRYPT</td></tr><tr><td>이름</td><td class="m">NAME</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>연락처</td><td class="m">PHONE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>Y</td><td class="m"></td><td>학부모 필수</td></tr><tr><td>역할</td><td class="m">ROLE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>STUDENT / PARENT / ADMIN</td></tr><tr><td>계정 상태</td><td class="m">STATUS</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m">&#x27;ACTIVE&#x27;</td><td>ACTIVE / CONSENT_PENDING / SUSPENDED / WITHDRAWN</td></tr><tr><td>약관 동의 일시</td><td class="m">TERMS_AGREED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>최종 로그인 일시</td><td class="m">LAST_LOGIN_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>탈퇴 일시</td><td class="m">WITHDRAWN_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: IX_USER_ROLE_STATUS (ROLE, STATUS)</p><h3>학생 프로필 <span class="m">STUDENT_PROFILE</span></h3><p>학생 학교·학년 정보(사용자와 1:1)</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>사용자 ID</td><td class="m">USER_ID</td><td class="m">BIGINT</td><td class="k">PK, FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>생년월일</td><td class="m">BIRTH_DATE</td><td class="m">DATE</td><td class="k"></td><td>N</td><td class="m"></td><td>만 14세 미만 판정</td></tr><tr><td>학교명</td><td class="m">SCHOOL_NAME</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>학교급</td><td class="m">SCHOOL_LEVEL</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>MIDDLE / HIGH</td></tr><tr><td>학년</td><td class="m">GRADE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>MIDDLE_1~3 / HIGH_1~3</td></tr></table><h3>수강 과목 <span class="m">STUDENT_COURSE</span></h3><p>학생이 고른 과목과 교과서. 과목당 교과서 1개, 학년 변경 시 삭제</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>학생 ID</td><td class="m">STUDENT_ID</td><td class="m">BIGINT</td><td class="k">PK, FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>과목 ID</td><td class="m">SUBJECT_ID</td><td class="m">BIGINT</td><td class="k">PK, FK</td><td>N</td><td class="m"></td><td>학생 학년의 과목만 → SUBJECT.SUBJECT_ID</td></tr><tr><td>교과서 ID</td><td class="m">TEXTBOOK_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td>NULL = 공통(교과서 없는 과목) → TEXTBOOK.TEXTBOOK_ID</td></tr></table><h3>보호자 연결 <span class="m">GUARDIAN_LINK</span></h3><p>학생-학부모 연결과 14세 미만 보호자 동의</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>연결 ID</td><td class="m">LINK_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>학생 ID</td><td class="m">STUDENT_ID</td><td class="m">BIGINT</td><td class="k">FK, UK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>학부모 ID</td><td class="m">PARENT_ID</td><td class="m">BIGINT</td><td class="k">FK, UK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>연결 상태</td><td class="m">STATUS</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m">&#x27;PENDING&#x27;</td><td>PENDING / LINKED / REJECTED / UNLINKED</td></tr><tr><td>보호자 동의 일시</td><td class="m">CONSENT_GIVEN_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>연결 일시</td><td class="m">LINKED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>해제 일시</td><td class="m">UNLINKED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: UK_GUARDIAN_LINK (STUDENT_ID, PARENT_ID), IX_GUARDIAN_LINK_PARENT (PARENT_ID, STATUS)</p><h3>연결 코드 <span class="m">LINK_CODE</span></h3><p>학생당 1개, 재발급 시 갱신, 24시간 유효</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>학생 ID</td><td class="m">STUDENT_ID</td><td class="m">BIGINT</td><td class="k">PK, FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>연결 코드</td><td class="m">CODE</td><td class="m">CHAR(8)</td><td class="k">UK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>만료 일시</td><td class="m">EXPIRES_AT</td><td class="m">DATETIME</td><td class="k"></td><td>N</td><td class="m"></td><td>발급 후 24시간</td></tr></table><h3>메뉴 <span class="m">MENU</span></h3><p>화면 메뉴 트리. 파일럿은 시드로만 관리(AD-09는 2차)</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>메뉴 ID</td><td class="m">MENU_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>메뉴 코드</td><td class="m">MENU_CODE</td><td class="m">VARCHAR(20)</td><td class="k">UK</td><td>N</td><td class="m"></td><td>화면 ID</td></tr><tr><td>상위 메뉴 ID</td><td class="m">PARENT_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td> → MENU.MENU_ID</td></tr><tr><td>영역</td><td class="m">AREA</td><td class="m">VARCHAR(10)</td><td class="k"></td><td>N</td><td class="m"></td><td>USER / ADMIN</td></tr><tr><td>메뉴명</td><td class="m">NAME</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>경로</td><td class="m">PATH</td><td class="m">VARCHAR(200)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>사용 여부</td><td class="m">USE_YN</td><td class="m">CHAR(1)</td><td class="k"></td><td>N</td><td class="m">&#x27;Y&#x27;</td><td>Y / N</td></tr></table><h3>역할별 메뉴 권한 <span class="m">ROLE_MENU_PERMISSION</span></h3><p>역할 × 메뉴 권한. 파일럿은 시드로만 관리(AD-10은 2차)</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>역할</td><td class="m">ROLE</td><td class="m">VARCHAR(20)</td><td class="k">PK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>메뉴 ID</td><td class="m">MENU_ID</td><td class="m">BIGINT</td><td class="k">PK, FK</td><td>N</td><td class="m"></td><td> → MENU.MENU_ID</td></tr><tr><td>접근 권한</td><td class="m">CAN_ACCESS</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>조회 권한</td><td class="m">CAN_READ</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>등록 권한</td><td class="m">CAN_CREATE</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>수정 권한</td><td class="m">CAN_UPDATE</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>삭제 권한</td><td class="m">CAN_DELETE</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr></table><h3>공통코드 그룹 <span class="m">COMMON_CODE_GROUP</span></h3><p>상태값 코드 그룹. 파일럿은 시드로만 관리(AD-08은 2차)</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>그룹 코드</td><td class="m">GROUP_CODE</td><td class="m">VARCHAR(50)</td><td class="k">PK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>그룹명</td><td class="m">GROUP_NAME</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>사용 여부</td><td class="m">USE_YN</td><td class="m">CHAR(1)</td><td class="k"></td><td>N</td><td class="m">&#x27;Y&#x27;</td><td>Y / N</td></tr></table><h3>공통코드 <span class="m">COMMON_CODE</span></h3><p>그룹별 코드값</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>그룹 코드</td><td class="m">GROUP_CODE</td><td class="m">VARCHAR(50)</td><td class="k">PK, FK</td><td>N</td><td class="m"></td><td> → COMMON_CODE_GROUP.GROUP_CODE</td></tr><tr><td>코드</td><td class="m">CODE</td><td class="m">VARCHAR(50)</td><td class="k">PK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>표시명</td><td class="m">DISPLAY_NAME</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>사용 여부</td><td class="m">USE_YN</td><td class="m">CHAR(1)</td><td class="k"></td><td>N</td><td class="m">&#x27;Y&#x27;</td><td>Y / N</td></tr></table></section><section id="CONTENT"><h2>3. 학습 콘텐츠 (CONTENT)</h2><div class="mm"><pre class="mermaid">erDiagram
+    SUBJECT[&quot;과목 (SUBJECT)&quot;] {
+        BIGINT SUBJECT_ID PK &quot;과목 ID&quot;
+        VARCHAR(50) NAME &quot;과목명&quot;
+        VARCHAR(20) SCHOOL_LEVEL &quot;학교급&quot;
+        VARCHAR(20) GRADE &quot;학년&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+        CHAR(1) USE_YN &quot;사용 여부&quot;
+    }
+    TEXTBOOK[&quot;교과서 (TEXTBOOK)&quot;] {
+        BIGINT TEXTBOOK_ID PK &quot;교과서 ID&quot;
+        BIGINT SUBJECT_ID FK &quot;과목 ID&quot;
+        VARCHAR(50) PUBLISHER &quot;출판사&quot;
+        VARCHAR(100) NAME &quot;교과서명&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+        CHAR(1) USE_YN &quot;사용 여부&quot;
+    }
+    CHAPTER[&quot;챕터 (CHAPTER)&quot;] {
+        BIGINT CHAPTER_ID PK &quot;챕터 ID&quot;
+        BIGINT SUBJECT_ID FK &quot;과목 ID&quot;
+        BIGINT TEXTBOOK_ID FK &quot;교과서 ID · NULL&quot;
+        VARCHAR(200) TITLE &quot;챕터명&quot;
+        VARCHAR(1000) DESCRIPTION &quot;설명 · NULL&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+        CHAR(1) USE_YN &quot;사용 여부&quot;
+        VARCHAR(20) CURRICULUM_VERSION &quot;교육과정 버전 · NULL&quot;
+        VARCHAR(50) ACHIEVEMENT_CODE &quot;성취기준 코드 · NULL&quot;
+    }
+    CONTENT_PACKAGE[&quot;콘텐츠 묶음 (CONTENT_PACKAGE)&quot;] {
+        BIGINT PACKAGE_ID PK &quot;콘텐츠 묶음 ID&quot;
+        BIGINT CHAPTER_ID FK, UK &quot;챕터 ID&quot;
+        INT VERSION UK &quot;버전&quot;
+        VARCHAR(20) SOURCE_TYPE &quot;작성 방식&quot;
+        VARCHAR(20) COMPLETENESS &quot;필수 구성 상태&quot;
+        JSON MISSING_ITEMS &quot;누락 항목 · NULL&quot;
+        VARCHAR(20) REVIEW_STATUS &quot;검수 상태&quot;
+        BIGINT APPROVED_BY FK &quot;승인자 ID · NULL&quot;
+        DATETIME APPROVED_AT &quot;승인 일시 · NULL&quot;
+        TINYINT(1) IS_CURRENT_APPROVED &quot;현재 제공 버전 여부&quot;
+    }
+    MATERIAL[&quot;학습자료 (MATERIAL)&quot;] {
+        BIGINT MATERIAL_ID PK &quot;학습자료 ID&quot;
+        BIGINT PACKAGE_ID FK &quot;콘텐츠 묶음 ID&quot;
+        VARCHAR(200) TITLE &quot;제목&quot;
+        MEDIUMTEXT BODY_MD &quot;본문&quot;
+        VARCHAR(500) SOURCE &quot;출처&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+    }
+    QUESTION[&quot;문항 (QUESTION)&quot;] {
+        BIGINT QUESTION_ID PK &quot;문항 ID&quot;
+        BIGINT PACKAGE_ID FK &quot;콘텐츠 묶음 ID&quot;
+        VARCHAR(20) QUESTION_SET &quot;문항 세트&quot;
+        VARCHAR(20) QUESTION_TYPE &quot;문항 유형&quot;
+        TEXT BODY_MD &quot;문제&quot;
+        VARCHAR(200) ANSWER_TEXT &quot;단답 정답 · NULL&quot;
+        TEXT EXPLANATION_MD &quot;해설&quot;
+        TINYINT DIFFICULTY &quot;난이도 · NULL&quot;
+        VARCHAR(500) SOURCE &quot;출처&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+    }
+    QUESTION_CHOICE[&quot;선택지 (QUESTION_CHOICE)&quot;] {
+        BIGINT CHOICE_ID PK &quot;선택지 ID&quot;
+        BIGINT QUESTION_ID FK &quot;문항 ID&quot;
+        VARCHAR(5) LABEL &quot;번호&quot;
+        TEXT BODY_MD &quot;내용&quot;
+        TINYINT(1) IS_CORRECT &quot;정답 여부&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+    }
+    ATTACHMENT[&quot;첨부파일 (ATTACHMENT)&quot;] {
+        BIGINT ATTACHMENT_ID PK &quot;첨부파일 ID&quot;
+        VARCHAR(20) OWNER_TYPE &quot;소유 유형&quot;
+        BIGINT OWNER_ID &quot;소유 ID&quot;
+        VARCHAR(500) FILE_PATH &quot;파일 경로&quot;
+        VARCHAR(100) MIME_TYPE &quot;MIME 유형&quot;
+        INT SIZE &quot;파일 크기&quot;
+        VARCHAR(500) ALT_TEXT &quot;대체 텍스트 · NULL&quot;
+    }
+    CONTENT_REVIEW[&quot;검수 이력 (CONTENT_REVIEW)&quot;] {
+        BIGINT REVIEW_ID PK &quot;검수 이력 ID&quot;
+        BIGINT PACKAGE_ID FK &quot;콘텐츠 묶음 ID&quot;
+        VARCHAR(20) ACTION &quot;처리&quot;
+        VARCHAR(1000) COMMENT &quot;의견 · NULL&quot;
+        BIGINT REVIEWER_ID FK &quot;처리자 ID&quot;
+        DATETIME REVIEWED_AT &quot;처리 일시&quot;
+    }
+    AI_GENERATION_JOB[&quot;AI 생성 작업 (AI_GENERATION_JOB)&quot;] {
+        BIGINT JOB_ID PK &quot;작업 ID&quot;
+        BIGINT CHAPTER_ID FK &quot;챕터 ID&quot;
+        BIGINT REQUESTED_BY FK &quot;요청자 ID&quot;
+        JSON REQUEST_PARAMS &quot;요청 조건&quot;
+        VARCHAR(20) STATUS &quot;작업 상태&quot;
+        VARCHAR(100) MODEL_NAME &quot;모델명 · NULL&quot;
+        VARCHAR(20) PROMPT_VERSION &quot;프롬프트 버전 · NULL&quot;
+        BIGINT RESULT_PACKAGE_ID FK &quot;결과 콘텐츠 묶음 ID · NULL&quot;
+        VARCHAR(1000) ERROR_MESSAGE &quot;오류 메시지 · NULL&quot;
+        DATETIME STARTED_AT &quot;시작 일시 · NULL&quot;
+        DATETIME FINISHED_AT &quot;종료 일시 · NULL&quot;
+    }
+    STUDENT_COURSE[&quot;수강 과목 (STUDENT_COURSE)&quot;] {
+        BIGINT STUDENT_ID PK &quot;학생 ID&quot;
+        BIGINT SUBJECT_ID PK &quot;과목 ID&quot;
+    }
+    SCHEDULE_ITEM[&quot;스케줄 항목 (SCHEDULE_ITEM)&quot;] {
+        BIGINT SCHEDULE_ITEM_ID PK &quot;스케줄 항목 ID&quot;
+    }
+    QUIZ_ATTEMPT[&quot;풀이 (QUIZ_ATTEMPT)&quot;] {
+        BIGINT ATTEMPT_ID PK &quot;풀이 ID&quot;
+    }
+    ATTEMPT_ANSWER[&quot;문항 응답 (ATTEMPT_ANSWER)&quot;] {
+        BIGINT ANSWER_ID PK &quot;응답 ID&quot;
+    }
+    USER[&quot;사용자 (USER)&quot;] {
+        BIGINT USER_ID PK &quot;사용자 ID&quot;
+    }
+    SUBJECT ||--o{ STUDENT_COURSE : &quot;수강 과목&quot;
+    TEXTBOOK |o--o{ STUDENT_COURSE : &quot;선택 교과서&quot;
+    SUBJECT ||--o{ TEXTBOOK : &quot;교과서&quot;
+    SUBJECT ||--o{ CHAPTER : &quot;챕터&quot;
+    TEXTBOOK |o--o{ CHAPTER : &quot;단원&quot;
+    CHAPTER ||--o{ CONTENT_PACKAGE : &quot;버전&quot;
+    CONTENT_PACKAGE ||--o{ MATERIAL : &quot;학습자료&quot;
+    CONTENT_PACKAGE ||--o{ QUESTION : &quot;문항&quot;
+    QUESTION ||--o{ QUESTION_CHOICE : &quot;선택지&quot;
+    MATERIAL ||..o{ ATTACHMENT : &quot;이미지&quot;
+    QUESTION ||..o{ ATTACHMENT : &quot;이미지&quot;
+    CONTENT_PACKAGE ||--o{ CONTENT_REVIEW : &quot;검수 이력&quot;
+    CHAPTER ||--o{ AI_GENERATION_JOB : &quot;AI 생성&quot;
+    CONTENT_PACKAGE |o--o{ AI_GENERATION_JOB : &quot;생성 결과&quot;
+    CHAPTER ||--o{ SCHEDULE_ITEM : &quot;배정 챕터&quot;
+    CONTENT_PACKAGE ||--o{ SCHEDULE_ITEM : &quot;배정 버전&quot;
+    CHAPTER ||--o{ QUIZ_ATTEMPT : &quot;풀이 챕터&quot;
+    CONTENT_PACKAGE ||--o{ QUIZ_ATTEMPT : &quot;제출 당시 버전&quot;
+    QUESTION ||--o{ ATTEMPT_ANSWER : &quot;응답 문항&quot;
+    QUESTION_CHOICE |o--o{ ATTEMPT_ANSWER : &quot;선택&quot;
+    USER |o--o{ CONTENT_PACKAGE : &quot;승인자&quot;
+    USER ||--o{ CONTENT_REVIEW : &quot;처리자&quot;
+    USER ||--o{ AI_GENERATION_JOB : &quot;요청자&quot;</pre></div><h3>과목 <span class="m">SUBJECT</span></h3><p>학교급·학년별 과목</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>과목 ID</td><td class="m">SUBJECT_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>과목명</td><td class="m">NAME</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>학교급</td><td class="m">SCHOOL_LEVEL</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>학년</td><td class="m">GRADE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>사용 여부</td><td class="m">USE_YN</td><td class="m">CHAR(1)</td><td class="k"></td><td>N</td><td class="m">&#x27;Y&#x27;</td><td>Y / N</td></tr></table><p class="ix">인덱스·제약: IX_SUBJECT_GRADE (SCHOOL_LEVEL, GRADE, SORT_ORDER)</p><h3>교과서 <span class="m">TEXTBOOK</span></h3><p>과목별 출판사 교과서</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>교과서 ID</td><td class="m">TEXTBOOK_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>과목 ID</td><td class="m">SUBJECT_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → SUBJECT.SUBJECT_ID</td></tr><tr><td>출판사</td><td class="m">PUBLISHER</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>교과서명</td><td class="m">NAME</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>사용 여부</td><td class="m">USE_YN</td><td class="m">CHAR(1)</td><td class="k"></td><td>N</td><td class="m">&#x27;Y&#x27;</td><td>Y / N</td></tr></table><h3>챕터 <span class="m">CHAPTER</span></h3><p>교과서 단원. 교과서가 NULL이면 과목 공통</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>챕터 ID</td><td class="m">CHAPTER_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>과목 ID</td><td class="m">SUBJECT_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → SUBJECT.SUBJECT_ID</td></tr><tr><td>교과서 ID</td><td class="m">TEXTBOOK_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td>NULL = 공통 → TEXTBOOK.TEXTBOOK_ID</td></tr><tr><td>챕터명</td><td class="m">TITLE</td><td class="m">VARCHAR(200)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>설명</td><td class="m">DESCRIPTION</td><td class="m">VARCHAR(1000)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td>교과서 안 단원 순서</td></tr><tr><td>사용 여부</td><td class="m">USE_YN</td><td class="m">CHAR(1)</td><td class="k"></td><td>N</td><td class="m">&#x27;Y&#x27;</td><td>Y / N</td></tr><tr><td>교육과정 버전</td><td class="m">CURRICULUM_VERSION</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>성취기준 코드</td><td class="m">ACHIEVEMENT_CODE</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: IX_CHAPTER_SUBJECT_TEXTBOOK (SUBJECT_ID, TEXTBOOK_ID, SORT_ORDER)</p><h3>콘텐츠 묶음 <span class="m">CONTENT_PACKAGE</span></h3><p>챕터 단위 콘텐츠 버전. 학생 제공 = IS_CURRENT_APPROVED 1 + APPROVED</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>콘텐츠 묶음 ID</td><td class="m">PACKAGE_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>챕터 ID</td><td class="m">CHAPTER_ID</td><td class="m">BIGINT</td><td class="k">FK, UK</td><td>N</td><td class="m"></td><td> → CHAPTER.CHAPTER_ID</td></tr><tr><td>버전</td><td class="m">VERSION</td><td class="m">INT</td><td class="k">UK</td><td>N</td><td class="m"></td><td>챕터 안에서 1부터 증가</td></tr><tr><td>작성 방식</td><td class="m">SOURCE_TYPE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>AI / MANUAL</td></tr><tr><td>필수 구성 상태</td><td class="m">COMPLETENESS</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m">&#x27;INCOMPLETE&#x27;</td><td>INCOMPLETE / COMPLETE, 저장 시 자동 계산</td></tr><tr><td>누락 항목</td><td class="m">MISSING_ITEMS</td><td class="m">JSON</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>검수 상태</td><td class="m">REVIEW_STATUS</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m">&#x27;DRAFT&#x27;</td><td>DRAFT / REVIEW_PENDING / APPROVED / REJECTED / SUSPENDED</td></tr><tr><td>승인자 ID</td><td class="m">APPROVED_BY</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>승인 일시</td><td class="m">APPROVED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>현재 제공 버전 여부</td><td class="m">IS_CURRENT_APPROVED</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td>챕터별 1건만 1(서비스에서 보장)</td></tr></table><p class="ix">인덱스·제약: UK_CONTENT_PACKAGE_VERSION (CHAPTER_ID, VERSION), IX_CONTENT_PACKAGE_CURRENT (CHAPTER_ID, IS_CURRENT_APPROVED), IX_CONTENT_PACKAGE_STATUS (REVIEW_STATUS)</p><h3>학습자료 <span class="m">MATERIAL</span></h3><p>콘텐츠 묶음의 학습자료(마크다운 + LATEX)</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>학습자료 ID</td><td class="m">MATERIAL_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>콘텐츠 묶음 ID</td><td class="m">PACKAGE_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → CONTENT_PACKAGE.PACKAGE_ID</td></tr><tr><td>제목</td><td class="m">TITLE</td><td class="m">VARCHAR(200)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>본문</td><td class="m">BODY_MD</td><td class="m">MEDIUMTEXT</td><td class="k"></td><td>N</td><td class="m"></td><td>MARKDOWN + LATEX</td></tr><tr><td>출처</td><td class="m">SOURCE</td><td class="m">VARCHAR(500)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr></table><h3>문항 <span class="m">QUESTION</span></h3><p>기초 확인·기본·심화 문항</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>문항 ID</td><td class="m">QUESTION_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>콘텐츠 묶음 ID</td><td class="m">PACKAGE_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → CONTENT_PACKAGE.PACKAGE_ID</td></tr><tr><td>문항 세트</td><td class="m">QUESTION_SET</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>CHECK / BASIC / ADVANCED</td></tr><tr><td>문항 유형</td><td class="m">QUESTION_TYPE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>MULTIPLE_CHOICE / SHORT_ANSWER</td></tr><tr><td>문제</td><td class="m">BODY_MD</td><td class="m">TEXT</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>단답 정답</td><td class="m">ANSWER_TEXT</td><td class="m">VARCHAR(200)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>해설</td><td class="m">EXPLANATION_MD</td><td class="m">TEXT</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>난이도</td><td class="m">DIFFICULTY</td><td class="m">TINYINT</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>출처</td><td class="m">SOURCE</td><td class="m">VARCHAR(500)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr></table><p class="ix">인덱스·제약: IX_QUESTION_PACKAGE_SET (PACKAGE_ID, QUESTION_SET, SORT_ORDER)</p><h3>선택지 <span class="m">QUESTION_CHOICE</span></h3><p>객관식 선택지. 정답(IS_CORRECT 1)은 정확히 1개</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>선택지 ID</td><td class="m">CHOICE_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>문항 ID</td><td class="m">QUESTION_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → QUESTION.QUESTION_ID</td></tr><tr><td>번호</td><td class="m">LABEL</td><td class="m">VARCHAR(5)</td><td class="k"></td><td>N</td><td class="m"></td><td>①~⑤</td></tr><tr><td>내용</td><td class="m">BODY_MD</td><td class="m">TEXT</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>정답 여부</td><td class="m">IS_CORRECT</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr></table><h3>첨부파일 <span class="m">ATTACHMENT</span></h3><p>학습자료·문항 이미지. OWNER_TYPE + OWNER_ID 다형 참조(FK 없음)</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>첨부파일 ID</td><td class="m">ATTACHMENT_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>소유 유형</td><td class="m">OWNER_TYPE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>MATERIAL / QUESTION</td></tr><tr><td>소유 ID</td><td class="m">OWNER_ID</td><td class="m">BIGINT</td><td class="k"></td><td>N</td><td class="m"></td><td>MATERIAL_ID 또는 QUESTION_ID</td></tr><tr><td>파일 경로</td><td class="m">FILE_PATH</td><td class="m">VARCHAR(500)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>MIME 유형</td><td class="m">MIME_TYPE</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>N</td><td class="m"></td><td>이미지만</td></tr><tr><td>파일 크기</td><td class="m">SIZE</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m"></td><td>BYTE, 최대 5MB</td></tr><tr><td>대체 텍스트</td><td class="m">ALT_TEXT</td><td class="m">VARCHAR(500)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: IX_ATTACHMENT_OWNER (OWNER_TYPE, OWNER_ID)</p><h3>검수 이력 <span class="m">CONTENT_REVIEW</span></h3><p>검수 요청·승인·반려·중지·재개 기록</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>검수 이력 ID</td><td class="m">REVIEW_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>콘텐츠 묶음 ID</td><td class="m">PACKAGE_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → CONTENT_PACKAGE.PACKAGE_ID</td></tr><tr><td>처리</td><td class="m">ACTION</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>SUBMIT / APPROVE / REJECT / SUSPEND / RESUME</td></tr><tr><td>의견</td><td class="m">COMMENT</td><td class="m">VARCHAR(1000)</td><td class="k"></td><td>Y</td><td class="m"></td><td>반려 시 필수</td></tr><tr><td>처리자 ID</td><td class="m">REVIEWER_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>처리 일시</td><td class="m">REVIEWED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr></table><h3>AI 생성 작업 <span class="m">AI_GENERATION_JOB</span></h3><p>챕터 단위 AI 초안 생성 요청과 결과</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>작업 ID</td><td class="m">JOB_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>챕터 ID</td><td class="m">CHAPTER_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → CHAPTER.CHAPTER_ID</td></tr><tr><td>요청자 ID</td><td class="m">REQUESTED_BY</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>요청 조건</td><td class="m">REQUEST_PARAMS</td><td class="m">JSON</td><td class="k"></td><td>N</td><td class="m"></td><td>수량, 범위 메모</td></tr><tr><td>작업 상태</td><td class="m">STATUS</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m">&#x27;QUEUED&#x27;</td><td>QUEUED / GENERATING / GENERATED / FAILED</td></tr><tr><td>모델명</td><td class="m">MODEL_NAME</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>프롬프트 버전</td><td class="m">PROMPT_VERSION</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>결과 콘텐츠 묶음 ID</td><td class="m">RESULT_PACKAGE_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td> → CONTENT_PACKAGE.PACKAGE_ID</td></tr><tr><td>오류 메시지</td><td class="m">ERROR_MESSAGE</td><td class="m">VARCHAR(1000)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>시작 일시</td><td class="m">STARTED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>종료 일시</td><td class="m">FINISHED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: IX_AI_GENERATION_JOB_STATUS (STATUS)</p></section><section id="SCHEDULE"><h2>4. 스케줄 (SCHEDULE)</h2><div class="mm"><pre class="mermaid">erDiagram
+    SCHEDULE_DAY[&quot;일일 스케줄 (SCHEDULE_DAY)&quot;] {
+        BIGINT SCHEDULE_DAY_ID PK &quot;일일 스케줄 ID&quot;
+        DATE STUDY_DATE UK &quot;학습일&quot;
+        VARCHAR(20) SCHOOL_LEVEL UK &quot;학교급&quot;
+        VARCHAR(20) GRADE UK &quot;학년&quot;
+        VARCHAR(20) STATUS &quot;게시 상태&quot;
+        TIME PUBLISH_TIME &quot;공개 시각&quot;
+        BIGINT PUBLISHED_BY FK &quot;게시자 ID · NULL&quot;
+        DATETIME PUBLISHED_AT &quot;게시 일시 · NULL&quot;
+    }
+    SCHEDULE_ITEM[&quot;스케줄 항목 (SCHEDULE_ITEM)&quot;] {
+        BIGINT SCHEDULE_ITEM_ID PK &quot;스케줄 항목 ID&quot;
+        BIGINT SCHEDULE_DAY_ID FK &quot;일일 스케줄 ID&quot;
+        BIGINT PACKAGE_ID FK &quot;콘텐츠 묶음 ID&quot;
+        BIGINT CHAPTER_ID FK &quot;챕터 ID&quot;
+        INT SORT_ORDER &quot;정렬 순서&quot;
+    }
+    HOLIDAY[&quot;공휴일 (HOLIDAY)&quot;] {
+        BIGINT HOLIDAY_ID PK &quot;공휴일 ID&quot;
+        DATE HOLIDAY_DATE UK &quot;날짜&quot;
+        VARCHAR(50) NAME &quot;공휴일명&quot;
+        VARCHAR(20) HOLIDAY_TYPE &quot;유형&quot;
+        CHAR(1) APPLY_YN &quot;적용 여부&quot;
+    }
+    STUDENT_EVENT[&quot;학생 일정 (STUDENT_EVENT)&quot;] {
+        BIGINT EVENT_ID PK &quot;일정 ID&quot;
+        BIGINT STUDENT_ID FK &quot;학생 ID&quot;
+        VARCHAR(20) EVENT_TYPE &quot;일정 유형&quot;
+        VARCHAR(100) TITLE &quot;일정명&quot;
+        DATE START_DATE &quot;시작일&quot;
+        DATE END_DATE &quot;종료일&quot;
+        JSON SUBJECTS &quot;시험 과목 · NULL&quot;
+    }
+    SCHEDULE_OVERRIDE[&quot;개인 학습일 조정 (SCHEDULE_OVERRIDE)&quot;] {
+        BIGINT OVERRIDE_ID PK &quot;조정 ID&quot;
+        BIGINT STUDENT_ID FK, UK &quot;학생 ID&quot;
+        BIGINT SCHEDULE_ITEM_ID FK, UK &quot;스케줄 항목 ID&quot;
+        DATE ORIGINAL_DATE &quot;원래 날짜&quot;
+        DATE MOVED_DATE &quot;옮긴 날짜&quot;
+    }
+    CHAPTER[&quot;챕터 (CHAPTER)&quot;] {
+        BIGINT CHAPTER_ID PK &quot;챕터 ID&quot;
+    }
+    CONTENT_PACKAGE[&quot;콘텐츠 묶음 (CONTENT_PACKAGE)&quot;] {
+        BIGINT PACKAGE_ID PK &quot;콘텐츠 묶음 ID&quot;
+    }
+    USER[&quot;사용자 (USER)&quot;] {
+        BIGINT USER_ID PK &quot;사용자 ID&quot;
+    }
+    QUIZ_ATTEMPT[&quot;풀이 (QUIZ_ATTEMPT)&quot;] {
+        BIGINT ATTEMPT_ID PK &quot;풀이 ID&quot;
+    }
+    SCHEDULE_DAY ||--o{ SCHEDULE_ITEM : &quot;항목&quot;
+    CHAPTER ||--o{ SCHEDULE_ITEM : &quot;배정 챕터&quot;
+    CONTENT_PACKAGE ||--o{ SCHEDULE_ITEM : &quot;배정 버전&quot;
+    USER ||--o{ STUDENT_EVENT : &quot;학생 일정&quot;
+    USER ||--o{ SCHEDULE_OVERRIDE : &quot;학습일 조정&quot;
+    SCHEDULE_ITEM ||--o{ SCHEDULE_OVERRIDE : &quot;조정 대상&quot;
+    SCHEDULE_ITEM |o--o{ QUIZ_ATTEMPT : &quot;완료 판정&quot;
+    USER |o--o{ SCHEDULE_DAY : &quot;게시자&quot;</pre></div><h3>일일 스케줄 <span class="m">SCHEDULE_DAY</span></h3><p>날짜 × 학교급 × 학년 편성 단위</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>일일 스케줄 ID</td><td class="m">SCHEDULE_DAY_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>학습일</td><td class="m">STUDY_DATE</td><td class="m">DATE</td><td class="k">UK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>학교급</td><td class="m">SCHOOL_LEVEL</td><td class="m">VARCHAR(20)</td><td class="k">UK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>학년</td><td class="m">GRADE</td><td class="m">VARCHAR(20)</td><td class="k">UK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>게시 상태</td><td class="m">STATUS</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m">&#x27;DRAFT&#x27;</td><td>DRAFT / PUBLISHED / CANCELED</td></tr><tr><td>공개 시각</td><td class="m">PUBLISH_TIME</td><td class="m">TIME</td><td class="k"></td><td>N</td><td class="m">&#x27;00:00:00&#x27;</td><td></td></tr><tr><td>게시자 ID</td><td class="m">PUBLISHED_BY</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>게시 일시</td><td class="m">PUBLISHED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: UK_SCHEDULE_DAY (STUDY_DATE, SCHOOL_LEVEL, GRADE), IX_SCHEDULE_DAY_DATE (STUDY_DATE, GRADE, STATUS)</p><h3>스케줄 항목 <span class="m">SCHEDULE_ITEM</span></h3><p>날짜에 배정한 챕터. 학생에게는 챕터의 현재 승인 버전을 보여 줌</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>스케줄 항목 ID</td><td class="m">SCHEDULE_ITEM_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>일일 스케줄 ID</td><td class="m">SCHEDULE_DAY_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → SCHEDULE_DAY.SCHEDULE_DAY_ID</td></tr><tr><td>콘텐츠 묶음 ID</td><td class="m">PACKAGE_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td>배정 시점 승인 버전 → CONTENT_PACKAGE.PACKAGE_ID</td></tr><tr><td>챕터 ID</td><td class="m">CHAPTER_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → CHAPTER.CHAPTER_ID</td></tr><tr><td>정렬 순서</td><td class="m">SORT_ORDER</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr></table><p class="ix">인덱스·제약: IX_SCHEDULE_ITEM_DAY (SCHEDULE_DAY_ID, SORT_ORDER)</p><h3>공휴일 <span class="m">HOLIDAY</span></h3><p>법정 공휴일과 임시 휴무일</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>공휴일 ID</td><td class="m">HOLIDAY_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>날짜</td><td class="m">HOLIDAY_DATE</td><td class="m">DATE</td><td class="k">UK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>공휴일명</td><td class="m">NAME</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>유형</td><td class="m">HOLIDAY_TYPE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>LEGAL / TEMPORARY</td></tr><tr><td>적용 여부</td><td class="m">APPLY_YN</td><td class="m">CHAR(1)</td><td class="k"></td><td>N</td><td class="m">&#x27;Y&#x27;</td><td></td></tr></table><h3>학생 일정 <span class="m">STUDENT_EVENT</span></h3><p>방학·학교 휴일·시험. 방학 중에도 학습은 계속하고 안내만</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>일정 ID</td><td class="m">EVENT_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>학생 ID</td><td class="m">STUDENT_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>일정 유형</td><td class="m">EVENT_TYPE</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>VACATION / SCHOOL_HOLIDAY / MIDTERM / FINAL</td></tr><tr><td>일정명</td><td class="m">TITLE</td><td class="m">VARCHAR(100)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>시작일</td><td class="m">START_DATE</td><td class="m">DATE</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>종료일</td><td class="m">END_DATE</td><td class="m">DATE</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>시험 과목</td><td class="m">SUBJECTS</td><td class="m">JSON</td><td class="k"></td><td>Y</td><td class="m"></td><td>SUBJECT_ID 목록</td></tr></table><p class="ix">인덱스·제약: IX_STUDENT_EVENT_PERIOD (STUDENT_ID, START_DATE, END_DATE)</p><h3>개인 학습일 조정 <span class="m">SCHEDULE_OVERRIDE</span></h3><p>학생별 학습일 이동. 되돌리기 = 행 삭제, 학년 변경 시 다른 학년 항목 삭제</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>조정 ID</td><td class="m">OVERRIDE_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>학생 ID</td><td class="m">STUDENT_ID</td><td class="m">BIGINT</td><td class="k">FK, UK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>스케줄 항목 ID</td><td class="m">SCHEDULE_ITEM_ID</td><td class="m">BIGINT</td><td class="k">FK, UK</td><td>N</td><td class="m"></td><td> → SCHEDULE_ITEM.SCHEDULE_ITEM_ID</td></tr><tr><td>원래 날짜</td><td class="m">ORIGINAL_DATE</td><td class="m">DATE</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>옮긴 날짜</td><td class="m">MOVED_DATE</td><td class="m">DATE</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: UK_SCHEDULE_OVERRIDE (STUDENT_ID, SCHEDULE_ITEM_ID), IX_SCHEDULE_OVERRIDE_MOVED (STUDENT_ID, MOVED_DATE)</p></section><section id="ATTEMPT"><h2>5. 풀이 기록 (ATTEMPT)</h2><div class="mm"><pre class="mermaid">erDiagram
+    QUIZ_ATTEMPT[&quot;풀이 (QUIZ_ATTEMPT)&quot;] {
+        BIGINT ATTEMPT_ID PK &quot;풀이 ID&quot;
+        BIGINT STUDENT_ID FK, UK &quot;학생 ID&quot;
+        BIGINT CHAPTER_ID FK &quot;챕터 ID&quot;
+        BIGINT PACKAGE_ID FK &quot;콘텐츠 묶음 ID&quot;
+        VARCHAR(20) QUESTION_SET &quot;문항 세트&quot;
+        BIGINT SCHEDULE_ITEM_ID FK &quot;스케줄 항목 ID · NULL&quot;
+        INT TOTAL_COUNT &quot;전체 문항 수&quot;
+        INT CORRECT_COUNT &quot;맞힌 문항 수&quot;
+        INT SCORE &quot;점수&quot;
+        VARCHAR(64) IDEMPOTENCY_KEY UK &quot;중복 제출 키&quot;
+        DATETIME SUBMITTED_AT &quot;제출 일시&quot;
+    }
+    ATTEMPT_ANSWER[&quot;문항 응답 (ATTEMPT_ANSWER)&quot;] {
+        BIGINT ANSWER_ID PK &quot;응답 ID&quot;
+        BIGINT ATTEMPT_ID FK &quot;풀이 ID · NULL&quot;
+        BIGINT STUDENT_ID FK &quot;학생 ID&quot;
+        BIGINT QUESTION_ID FK &quot;문항 ID&quot;
+        BIGINT SELECTED_CHOICE_ID FK &quot;선택한 선택지 ID · NULL&quot;
+        VARCHAR(200) ANSWER_TEXT &quot;단답 응답 · NULL&quot;
+        TINYINT(1) IS_CORRECT &quot;정답 여부&quot;
+        DATETIME ANSWERED_AT &quot;응답 일시&quot;
+    }
+    USER[&quot;사용자 (USER)&quot;] {
+        BIGINT USER_ID PK &quot;사용자 ID&quot;
+    }
+    CHAPTER[&quot;챕터 (CHAPTER)&quot;] {
+        BIGINT CHAPTER_ID PK &quot;챕터 ID&quot;
+    }
+    CONTENT_PACKAGE[&quot;콘텐츠 묶음 (CONTENT_PACKAGE)&quot;] {
+        BIGINT PACKAGE_ID PK &quot;콘텐츠 묶음 ID&quot;
+    }
+    SCHEDULE_ITEM[&quot;스케줄 항목 (SCHEDULE_ITEM)&quot;] {
+        BIGINT SCHEDULE_ITEM_ID PK &quot;스케줄 항목 ID&quot;
+    }
+    QUESTION[&quot;문항 (QUESTION)&quot;] {
+        BIGINT QUESTION_ID PK &quot;문항 ID&quot;
+    }
+    QUESTION_CHOICE[&quot;선택지 (QUESTION_CHOICE)&quot;] {
+        BIGINT CHOICE_ID PK &quot;선택지 ID&quot;
+    }
+    USER ||--o{ QUIZ_ATTEMPT : &quot;제출&quot;
+    CHAPTER ||--o{ QUIZ_ATTEMPT : &quot;풀이 챕터&quot;
+    CONTENT_PACKAGE ||--o{ QUIZ_ATTEMPT : &quot;제출 당시 버전&quot;
+    SCHEDULE_ITEM |o--o{ QUIZ_ATTEMPT : &quot;완료 판정&quot;
+    QUIZ_ATTEMPT |o--o{ ATTEMPT_ANSWER : &quot;응답&quot;
+    QUESTION ||--o{ ATTEMPT_ANSWER : &quot;응답 문항&quot;
+    QUESTION_CHOICE |o--o{ ATTEMPT_ANSWER : &quot;선택&quot;
+    USER ||--o{ ATTEMPT_ANSWER : &quot;응답자&quot;</pre></div><h3>풀이 <span class="m">QUIZ_ATTEMPT</span></h3><p>세트 단위 제출과 점수. 완료 판정 = 그 스케줄 항목으로 BASIC 제출</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>풀이 ID</td><td class="m">ATTEMPT_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>학생 ID</td><td class="m">STUDENT_ID</td><td class="m">BIGINT</td><td class="k">FK, UK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>챕터 ID</td><td class="m">CHAPTER_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → CHAPTER.CHAPTER_ID</td></tr><tr><td>콘텐츠 묶음 ID</td><td class="m">PACKAGE_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td>제출 당시 버전 → CONTENT_PACKAGE.PACKAGE_ID</td></tr><tr><td>문항 세트</td><td class="m">QUESTION_SET</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m"></td><td>BASIC / ADVANCED</td></tr><tr><td>스케줄 항목 ID</td><td class="m">SCHEDULE_ITEM_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td>오늘의 학습에서 시작한 경우, 완료 판정 기준 → SCHEDULE_ITEM.SCHEDULE_ITEM_ID</td></tr><tr><td>전체 문항 수</td><td class="m">TOTAL_COUNT</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>맞힌 문항 수</td><td class="m">CORRECT_COUNT</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>점수</td><td class="m">SCORE</td><td class="m">INT</td><td class="k"></td><td>N</td><td class="m"></td><td>0~100</td></tr><tr><td>중복 제출 키</td><td class="m">IDEMPOTENCY_KEY</td><td class="m">VARCHAR(64)</td><td class="k">UK</td><td>N</td><td class="m"></td><td></td></tr><tr><td>제출 일시</td><td class="m">SUBMITTED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: UK_QUIZ_ATTEMPT_IDEMPOTENCY (STUDENT_ID, IDEMPOTENCY_KEY), IX_QUIZ_ATTEMPT_STUDENT (STUDENT_ID, SUBMITTED_AT DESC), IX_QUIZ_ATTEMPT_ITEM (STUDENT_ID, SCHEDULE_ITEM_ID, QUESTION_SET)</p><h3>문항 응답 <span class="m">ATTEMPT_ANSWER</span></h3><p>문항별 응답과 정오. 기초 확인은 풀이 없이 저장</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>응답 ID</td><td class="m">ANSWER_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>풀이 ID</td><td class="m">ATTEMPT_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td>기초 확인 문제는 NULL → QUIZ_ATTEMPT.ATTEMPT_ID</td></tr><tr><td>학생 ID</td><td class="m">STUDENT_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>문항 ID</td><td class="m">QUESTION_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → QUESTION.QUESTION_ID</td></tr><tr><td>선택한 선택지 ID</td><td class="m">SELECTED_CHOICE_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>Y</td><td class="m"></td><td>미응답은 NULL → QUESTION_CHOICE.CHOICE_ID</td></tr><tr><td>단답 응답</td><td class="m">ANSWER_TEXT</td><td class="m">VARCHAR(200)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>정답 여부</td><td class="m">IS_CORRECT</td><td class="m">TINYINT(1)</td><td class="k"></td><td>N</td><td class="m">0</td><td></td></tr><tr><td>응답 일시</td><td class="m">ANSWERED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr></table><p class="ix">인덱스·제약: IX_ATTEMPT_ANSWER_ATTEMPT (ATTEMPT_ID), IX_ATTEMPT_ANSWER_STUDENT_QUESTION (STUDENT_ID, QUESTION_ID)</p></section><section id="OPERATION"><h2>6. 운영 (OPERATION)</h2><div class="mm"><pre class="mermaid">erDiagram
+    SERVICE_SETTING[&quot;서비스 설정 (SERVICE_SETTING)&quot;] {
+        VARCHAR(50) SETTING_KEY PK &quot;설정 키&quot;
+        VARCHAR(500) SETTING_VALUE &quot;설정값&quot;
+        VARCHAR(200) DESCRIPTION &quot;설명 · NULL&quot;
+    }
+    SETTING_HISTORY[&quot;설정 변경 이력 (SETTING_HISTORY)&quot;] {
+        BIGINT HISTORY_ID PK &quot;이력 ID&quot;
+        VARCHAR(50) SETTING_KEY FK &quot;설정 키&quot;
+        VARCHAR(500) BEFORE_VALUE &quot;변경 전 값 · NULL&quot;
+        VARCHAR(500) AFTER_VALUE &quot;변경 후 값&quot;
+        BIGINT CHANGED_BY FK &quot;변경자 ID&quot;
+        DATETIME CHANGED_AT &quot;변경 일시&quot;
+    }
+    NOTICE[&quot;공지 (NOTICE)&quot;] {
+        BIGINT NOTICE_ID PK &quot;공지 ID&quot;
+        VARCHAR(200) TITLE &quot;제목&quot;
+        TEXT BODY &quot;내용&quot;
+        VARCHAR(20) STATUS &quot;공지 상태&quot;
+        DATETIME START_AT &quot;게시 시작 일시 · NULL&quot;
+        DATETIME END_AT &quot;게시 종료 일시 · NULL&quot;
+    }
+    AUDIT_LOG[&quot;감사 로그 (AUDIT_LOG)&quot;] {
+        BIGINT LOG_ID PK &quot;로그 ID&quot;
+        BIGINT ACTOR_ID FK &quot;행위자 ID&quot;
+        VARCHAR(50) ACTION &quot;행위&quot;
+        VARCHAR(50) TARGET_TYPE &quot;대상 유형&quot;
+        BIGINT TARGET_ID &quot;대상 ID · NULL&quot;
+        JSON BEFORE_JSON &quot;변경 전 · NULL&quot;
+        JSON AFTER_JSON &quot;변경 후 · NULL&quot;
+        VARCHAR(45) IP &quot;IP 주소 · NULL&quot;
+        DATETIME CREATED_AT &quot;기록 일시&quot;
+    }
+    USER[&quot;사용자 (USER)&quot;] {
+        BIGINT USER_ID PK &quot;사용자 ID&quot;
+    }
+    SERVICE_SETTING ||--o{ SETTING_HISTORY : &quot;변경 이력&quot;
+    USER ||--o{ SETTING_HISTORY : &quot;변경자&quot;
+    USER ||--o{ AUDIT_LOG : &quot;행위자&quot;</pre></div><h3>서비스 설정 <span class="m">SERVICE_SETTING</span></h3><p>점검 모드, 가입 허용, 필수 구성 기준 등</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>설정 키</td><td class="m">SETTING_KEY</td><td class="m">VARCHAR(50)</td><td class="k">PK</td><td>N</td><td class="m"></td><td>MAINTENANCE_MODE, SIGNUP_ENABLED, TIMEZONE, MIN_*_QUESTIONS</td></tr><tr><td>설정값</td><td class="m">SETTING_VALUE</td><td class="m">VARCHAR(500)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>설명</td><td class="m">DESCRIPTION</td><td class="m">VARCHAR(200)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><h3>설정 변경 이력 <span class="m">SETTING_HISTORY</span></h3><p>서비스 설정 변경 자동 기록</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>이력 ID</td><td class="m">HISTORY_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>설정 키</td><td class="m">SETTING_KEY</td><td class="m">VARCHAR(50)</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → SERVICE_SETTING.SETTING_KEY</td></tr><tr><td>변경 전 값</td><td class="m">BEFORE_VALUE</td><td class="m">VARCHAR(500)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>변경 후 값</td><td class="m">AFTER_VALUE</td><td class="m">VARCHAR(500)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>변경자 ID</td><td class="m">CHANGED_BY</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>변경 일시</td><td class="m">CHANGED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr></table><h3>공지 <span class="m">NOTICE</span></h3><p>서비스 공지</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>공지 ID</td><td class="m">NOTICE_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>제목</td><td class="m">TITLE</td><td class="m">VARCHAR(200)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>내용</td><td class="m">BODY</td><td class="m">TEXT</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>공지 상태</td><td class="m">STATUS</td><td class="m">VARCHAR(20)</td><td class="k"></td><td>N</td><td class="m">&#x27;DRAFT&#x27;</td><td>DRAFT / PUBLISHED / ENDED</td></tr><tr><td>게시 시작 일시</td><td class="m">START_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>게시 종료 일시</td><td class="m">END_AT</td><td class="m">DATETIME</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr></table><h3>감사 로그 <span class="m">AUDIT_LOG</span></h3><p>승인·반려·게시·취소·권한 변경 등 관리자 행위 기록</p><table><tr><th>논리명</th><th>물리명</th><th>타입</th><th>키</th><th>NULL</th><th>기본값</th><th>설명</th></tr><tr><td>로그 ID</td><td class="m">LOG_ID</td><td class="m">BIGINT</td><td class="k">PK</td><td>N</td><td class="m">AUTO_INCREMENT</td><td></td></tr><tr><td>행위자 ID</td><td class="m">ACTOR_ID</td><td class="m">BIGINT</td><td class="k">FK</td><td>N</td><td class="m"></td><td> → USER.USER_ID</td></tr><tr><td>행위</td><td class="m">ACTION</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>대상 유형</td><td class="m">TARGET_TYPE</td><td class="m">VARCHAR(50)</td><td class="k"></td><td>N</td><td class="m"></td><td></td></tr><tr><td>대상 ID</td><td class="m">TARGET_ID</td><td class="m">BIGINT</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>변경 전</td><td class="m">BEFORE_JSON</td><td class="m">JSON</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>변경 후</td><td class="m">AFTER_JSON</td><td class="m">JSON</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>IP 주소</td><td class="m">IP</td><td class="m">VARCHAR(45)</td><td class="k"></td><td>Y</td><td class="m"></td><td></td></tr><tr><td>기록 일시</td><td class="m">CREATED_AT</td><td class="m">DATETIME</td><td class="k"></td><td>N</td><td class="m">CURRENT_TIMESTAMP</td><td></td></tr></table><p class="ix">인덱스·제약: IX_AUDIT_LOG_ACTOR (ACTOR_ID, CREATED_AT), IX_AUDIT_LOG_TARGET (TARGET_TYPE, TARGET_ID)</p></section>
+</main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+import elkLayouts from "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk@0/dist/mermaid-layout-elk.esm.min.mjs";
+mermaid.registerLayoutLoaders(elkLayouts);
+mermaid.initialize({startOnLoad:false, theme:"default", layout:"elk", elk:{mergeEdges:false, nodePlacementStrategy:"BRANDES_KOEPF"},
+  securityLevel:"loose", er:{useMaxWidth:false}, maxTextSize:200000});
+await mermaid.run();
+// 처음에는 화면 폭에 맞추고, 그림을 누르면 실제 크기 ↔ 맞춤을 전환한다
+const fit = box => { const svg = box.querySelector("svg"); if (!svg) return;
+  const w = svg.getBoundingClientRect().width / (parseFloat(svg.style.zoom) || 1);
+  svg.style.zoom = Math.min(1, (box.clientWidth - 20) / w); box.dataset.fit = "1"; };
+document.querySelectorAll(".mm").forEach(box => { fit(box);
+  box.addEventListener("click", () => { const svg = box.querySelector("svg");
+    if (box.dataset.fit === "1") { svg.style.zoom = 1; box.dataset.fit = "0"; } else fit(box); }); });
+</script>
+</body></html>
