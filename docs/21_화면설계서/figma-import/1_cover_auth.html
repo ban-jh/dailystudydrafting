@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#E9ECF1;color:#1F2937;padding:40px}
+.spec{width:1600px;background:#fff;margin:0 0 60px 0;border:1px solid #CBD2DC}
+.sh{display:flex;align-items:stretch;border-bottom:2px solid #1E3A5F}
+.sh .id{background:#1E3A5F;color:#fff;font-size:26px;font-weight:700;padding:18px 28px;display:flex;align-items:center;min-width:150px;justify-content:center}
+.sh .nm{padding:14px 24px;flex:1}
+.sh .nm h1{font-size:24px;font-weight:700}
+.sh .nm p{font-size:13px;color:#6B7280;margin-top:4px}
+.sh table{border-collapse:collapse;font-size:12px}
+.sh td{border-left:1px solid #E5E7EB;padding:6px 14px;vertical-align:middle}
+.sh td.k{background:#F3F5F8;color:#6B7280;font-weight:700;width:70px}
+.sb{display:flex}
+.canvas{width:1080px;padding:28px;background:#F6F7F9;border-right:1px solid #E5E7EB}
+.desc{width:520px;padding:24px 26px}
+.desc h2{font-size:15px;color:#1E3A5F;border-bottom:1px solid #1E3A5F;padding-bottom:6px;margin:18px 0 10px}
+.desc h2:first-child{margin-top:0}
+.desc ol{list-style:none}
+.desc li{display:flex;gap:10px;font-size:13px;line-height:1.6;margin-bottom:9px}
+.desc li b.n{flex:none}
+.desc ul.r li{display:block;padding-left:12px;position:relative}
+.desc ul.r{list-style:none}
+.desc .api{font-family:Consolas,monospace;font-size:12px;background:#F3F5F8;padding:3px 8px;margin-bottom:4px;display:block}
+b.n{display:inline-flex;width:22px;height:22px;border-radius:11px;background:#E11D48;color:#fff;font-size:12px;font-weight:700;align-items:center;justify-content:center}
+.m{position:absolute;top:-10px;left:-10px;z-index:5}
+.rel{position:relative}
+/* browser mock */
+.br{background:#fff;border:1px solid #CBD2DC;border-radius:8px;overflow:hidden}
+.bar{height:30px;background:#EEF0F3;display:flex;align-items:center;padding:0 12px;gap:6px;border-bottom:1px solid #DDE1E6}
+.bar i{width:10px;height:10px;border-radius:5px;background:#C9CED6;display:inline-block}
+.bar span{margin-left:12px;background:#fff;border-radius:4px;font-size:11px;color:#6B7280;padding:3px 10px;width:420px}
+.top{height:56px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #E5E7EB;gap:22px;position:relative}
+.logo{font-weight:800;color:#2563EB;font-size:17px}
+.nav{display:flex;gap:18px;font-size:13px;color:#4B5563;flex:1}
+.nav .on{color:#2563EB;font-weight:700}
+.usr{font-size:13px;border:1px solid #D1D5DB;border-radius:16px;padding:5px 12px}
+.pg{padding:24px 28px;min-height:560px}
+.pg h3.t{font-size:22px;font-weight:700;margin-bottom:4px}
+.sub{font-size:13px;color:#6B7280;margin-bottom:16px}
+.card{border:1px solid #E5E7EB;border-radius:10px;padding:16px;margin-bottom:14px;background:#fff}
+.card h4{font-size:14px;margin-bottom:10px}
+.row{display:flex;gap:14px;align-items:center}
+.col{display:flex;flex-direction:column;gap:10px}
+.grow{flex:1}
+.btn{display:inline-block;white-space:nowrap;flex:none;font-size:13px;padding:8px 16px;border-radius:6px;border:1px solid #D1D5DB;background:#fff;color:#374151}
+.btn.p{background:#2563EB;border-color:#2563EB;color:#fff;font-weight:700}
+.btn.s{font-size:12px;padding:5px 10px}
+.btn.d{background:#F3F4F6;color:#9CA3AF}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#4B5563}
+.inp{border:1px solid #D1D5DB;border-radius:6px;height:36px;padding:0 10px;font-size:13px;color:#9CA3AF;display:flex;align-items:center;background:#fff}
+.tabs{display:flex;border-bottom:1px solid #E5E7EB;margin-bottom:14px}
+.tabs span{font-size:13px;padding:8px 16px;color:#6B7280}
+.tabs span.on{color:#2563EB;border-bottom:2px solid #2563EB;font-weight:700}
+table.g{width:100%;border-collapse:collapse;font-size:12px}
+table.g th{background:#F3F5F8;color:#4B5563;text-align:left;padding:8px;border-bottom:1px solid #E5E7EB}
+table.g td{padding:8px;border-bottom:1px solid #F0F1F3}
+.bd{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#E5E7EB;color:#374151}
+.bd.g{background:#DCFCE7;color:#166534}.bd.y{background:#FEF3C7;color:#92400E}.bd.r{background:#FEE2E2;color:#991B1B}.bd.b{background:#DBEAFE;color:#1E40AF}
+.item{display:flex;align-items:center;gap:12px;border:1px solid #E5E7EB;border-radius:8px;padding:12px 14px;margin-bottom:8px;font-size:13px;background:#fff}
+.num{width:26px;height:26px;border-radius:13px;background:#EFF6FF;color:#2563EB;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.ph{background:#F3F4F6;border:1px dashed #C9CED6;border-radius:6px;color:#9CA3AF;font-size:12px;display:flex;align-items:center;justify-content:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px}
+.cal div{border:1px solid #EEF0F3;height:54px;padding:4px;color:#6B7280;background:#fff}
+.cal div.h{color:#DC2626}.cal div.sel{border:2px solid #2563EB}.cal div.hd{height:auto;border:none;background:none;text-align:center;font-weight:700}
+.cal em{display:block;font-style:normal;font-size:10px;margin-top:3px;border-radius:3px;padding:1px 3px;background:#DBEAFE;color:#1E40AF}
+.cal em.x{background:#FEE2E2;color:#991B1B}.cal em.e{background:#FEF3C7;color:#92400E}
+.choice{border:1px solid #D1D5DB;border-radius:6px;padding:9px 12px;font-size:13px;margin-bottom:6px;background:#fff}
+.choice.on{border-color:#2563EB;background:#EFF6FF}
+.note{font-size:12px;border-radius:6px;padding:10px 12px;background:#EFF6FF;color:#1E40AF}
+.warn{font-size:12px;border-radius:6px;padding:10px 12px;background:#FEF3C7;color:#92400E}
+.auth{width:420px;margin:30px auto;border:1px solid #E5E7EB;border-radius:12px;padding:28px;background:#fff}
+.auth h3{font-size:22px;text-align:center;margin-bottom:6px}
+.links{display:flex;justify-content:center;gap:14px;font-size:12px;color:#6B7280;margin-top:14px}
+.side{width:200px;flex:none;border-right:1px solid #E5E7EB;padding:16px 0;font-size:13px;background:#FAFBFC}
+.side div{padding:8px 18px;color:#4B5563}.side div.on{background:#EFF6FF;color:#2563EB;font-weight:700;border-right:3px solid #2563EB}
+.side div.g{font-size:11px;color:#9CA3AF;font-weight:700;padding-top:14px}
+/* cover */
+.cover{width:1600px;background:#1E3A5F;color:#fff;padding:60px 70px;margin-bottom:60px}
+.cover h1{font-size:44px}
+.cover .meta{margin-top:12px;font-size:15px;color:#C7D2E0}
+.cover table{margin-top:36px;border-collapse:collapse;font-size:13px;width:100%;background:#fff;color:#1F2937}
+.cover th{background:#EEF2F7;text-align:left;padding:8px 10px;border:1px solid #D6DCE4}
+.cover td{padding:7px 10px;border:1px solid #E5E7EB}
+.cover .grid{display:flex;gap:24px;margin-top:30px}
+.cover .box{flex:1;background:#27496F;border-radius:10px;padding:18px;font-size:13px;line-height:1.7}
+.cover .box h3{font-size:16px;margin-bottom:8px}
+</style></head><body><section class="cover" id="COVER"><h1>Daily Study 화면설계서</h1>
+<p class="meta">파일럿 웹 · v1.0 · 2026-12-03 · 기준 문서: docs/11_화면컨텐츠.md, 메뉴구조도.md, 14_API목록.md</p>
+<div class="grid"><div class="box"><h3>표기 규칙</h3>화면 ID: AU(인증) · ST(학생) · PA(학부모) · AD(관리자)<br><b class="n">1</b> 번호 마커 = 우측 "화면 요소" 설명과 대응<br><b class="n">A</b> = 상단 공통 영역</div>
+<div class="box"><h3>공통 상태</h3>로딩 · 빈 목록 · 입력 오류 · 403 권한 없음 · 401 재로그인 · 서버 오류(재시도) · 미저장 이탈 확인</div>
+<div class="box"><h3>파일럿 제외</h3>진도율 · 학습 통계 · 랭킹 · 배지 · 시험 대비 모드 · 오답 노트 — 어떤 화면에도 표시하지 않음</div></div>
+<table><tr><th style="width:110px">영역</th><th style="width:110px">화면 ID</th><th>화면명</th><th>경로</th></tr><tr><td>인증</td><td><b>AU-01</b></td><td>로그인</td><td>/login</td></tr><tr><td>인증</td><td><b>AU-02</b></td><td>학생 회원가입</td><td>/signup/student</td></tr><tr><td>인증</td><td><b>AU-03</b></td><td>학부모 회원가입</td><td>/signup/parent</td></tr><tr><td>인증</td><td><b>AU-04</b></td><td>아이디 찾기</td><td>/find-id</td></tr><tr><td>인증</td><td><b>AU-05</b></td><td>비밀번호 찾기</td><td>/find-password</td></tr><tr><td>인증</td><td><b>AD-00</b></td><td>관리자 로그인</td><td>/admin/login</td></tr><tr><td>학생</td><td><b>ST-01</b></td><td>학습 홈 · 오늘의 학습</td><td>/student/home</td></tr><tr><td>학생</td><td><b>ST-02</b></td><td>과목·챕터 선택</td><td>/student/courses</td></tr><tr><td>학생</td><td><b>ST-03</b></td><td>챕터 학습</td><td>/student/chapters/:chapterId</td></tr><tr><td>학생</td><td><b>ST-04</b></td><td>문제 풀이</td><td>/student/chapters/:id/quiz?type=BASIC|ADVANCED</td></tr><tr><td>학생</td><td><b>ST-05</b></td><td>풀이 결과</td><td>/student/results/:attemptId</td></tr><tr><td>학생</td><td><b>ST-06</b></td><td>내 학습 결과</td><td>/student/results</td></tr><tr><td>학생</td><td><b>ST-07</b></td><td>학생 정보</td><td>/student/profile</td></tr><tr><td>학생</td><td><b>ST-08</b></td><td>학습 일정</td><td>/student/calendar</td></tr><tr><td>학부모</td><td><b>PA-01</b></td><td>자녀 학습 결과</td><td>/parent/results</td></tr><tr><td>학부모</td><td><b>PA-02</b></td><td>결과 상세</td><td>/parent/results/:attemptId</td></tr><tr><td>학부모</td><td><b>PA-03</b></td><td>자녀 연결·계정 설정</td><td>/parent/settings</td></tr><tr><td>관리자</td><td><b>AD-01</b></td><td>학습 정보 목록</td><td>/admin/contents</td></tr><tr><td>관리자</td><td><b>AD-02</b></td><td>과목·챕터 편집</td><td>/admin/subjects</td></tr><tr><td>관리자</td><td><b>AD-03</b></td><td>학습자료 편집</td><td>/admin/chapters/:chapterId/materials</td></tr><tr><td>관리자</td><td><b>AD-04</b></td><td>문제은행 편집</td><td>/admin/chapters/:chapterId/questions</td></tr><tr><td>관리자</td><td><b>AD-05</b></td><td>AI 학습 콘텐츠 준비</td><td>/admin/ai-contents</td></tr><tr><td>관리자</td><td><b>AD-06</b></td><td>일일 학습 스케줄</td><td>/admin/schedules</td></tr><tr><td>관리자</td><td><b>AD-07</b></td><td>서비스 설정</td><td>/admin/settings</td></tr><tr><td>관리자</td><td><b>AD-08</b></td><td>공통코드 관리</td><td>/admin/codes</td></tr><tr><td>관리자</td><td><b>AD-09</b></td><td>메뉴 관리</td><td>/admin/menus</td></tr><tr><td>관리자</td><td><b>AD-10</b></td><td>메뉴 권한 관리</td><td>/admin/permissions</td></tr><tr><td>관리자</td><td><b>AD-11</b></td><td>공휴일 관리</td><td>/admin/holidays</td></tr><tr><td>관리자</td><td><b>AD-12</b></td><td>사용자 관리</td><td>/admin/users</td></tr></table></section><section class="spec" id="AU-01"><div class="sh"><div class="id">AU-01</div><div class="nm"><h1>로그인</h1><p>학생·학부모가 계정으로 로그인한다</p></div><table><tr><td class="k">경로</td><td>/login</td></tr><tr><td class="k">사용자</td><td>학생, 학부모</td></tr><tr><td class="k">문서</td><td>11_화면컨텐츠.md</td></tr></table></div><div class="sb"><div class="canvas"><div class="br"><div class="bar"><i></i><i></i><i></i><span>dailystudy.kr/login</span></div><div class="pg" style="background:#F8FAFC"><div class="auth"><h3>Daily Study</h3><p class="sub" style="text-align:center">오늘의 학습을 시작하세요</p>
+ <div class="rel tabs"><b class="n m">1</b><span class="on">학생</span><span>학부모</span></div>
+ <div class="col rel"><b class="n m">2</b><div class="fld">아이디 또는 이메일<div class="inp">아이디를 입력하세요</div></div><div class="fld">비밀번호<div class="inp">••••••••</div></div></div>
+ <div class="rel" style="margin-top:16px"><b class="n m">3</b><span class="btn p" style="display:block;text-align:center">로그인</span></div>
+ <div class="links rel"><b class="n m">4</b><span>학생 회원가입</span><span>학부모 회원가입</span><span>아이디 찾기</span><span>비밀번호 찾기</span></div></div></div></div></div><div class="desc"><h2>화면 요소</h2><ol><li><b class="n">1</b><span>사용자 유형 탭: 가입 링크 안내용. 실제 역할은 계정 정보로 판정</span></li><li><b class="n">2</b><span>아이디/이메일, 비밀번호 입력</span></li><li><b class="n">3</b><span>로그인 → 학생 ST-01, 학부모 PA-01로 이동</span></li><li><b class="n">4</b><span>AU-02, AU-03, AU-04, AU-05 링크</span></li></ol><h2>업무 규칙·예외</h2><ul class="r"><li>· 5회 연속 실패 시 10분 잠금(423 LOGIN_LOCKED)</li><li>· 정지 계정은 로그인 불가 안내</li><li>· 점검 모드 시 점검 안내 화면</li><li>· 로그인 후 원래 요청 경로로 복귀</li></ul><h2>관련 API</h2><span class="api">POST /api/auth/login</span><span class="api">GET /api/public/status</span></div></div></section><section class="spec" id="AU-02"><div class="sh"><div class="id">AU-02</div><div class="nm"><h1>학생 회원가입</h1><p>학생 계정을 신청한다</p></div><table><tr><td class="k">경로</td><td>/signup/student</td></tr><tr><td class="k">사용자</td><td>비회원</td></tr><tr><td class="k">문서</td><td>11_화면컨텐츠.md</td></tr></table></div><div class="sb"><div class="canvas"><div class="br"><div class="bar"><i></i><i></i><i></i><span>dailystudy.kr/signup/student</span></div><div class="pg" style="background:#F8FAFC"><div class="auth" style="width:520px"><h3>학생 회원가입</h3><p class="sub" style="text-align:center">학교와 학년 정보로 오늘의 학습이 준비됩니다</p>
+ <div class="col rel"><b class="n m">1</b><div class="fld">이름<div class="inp"></div></div><div class="row"><div class="grow"><div class="fld">아이디/이메일<div class="inp"></div></div></div><span class="btn s" style="margin-top:18px">중복 확인</span></div>
+ <div class="row"><div class="grow"><div class="fld">비밀번호<div class="inp">8자 이상</div></div></div><div class="grow"><div class="fld">비밀번호 확인<div class="inp"></div></div></div></div><div class="fld">생년월일<div class="inp">YYYY-MM-DD</div></div></div>
+ <div class="col rel" style="margin-top:12px"><b class="n m">2</b><div class="fld">학교명<div class="inp">예: 한빛중학교</div></div><div class="row"><div class="grow"><div class="fld">학교급<div class="inp">중학교 ▾</div></div></div><div class="grow"><div class="fld">학년<div class="inp">2학년 ▾</div></div></div></div></div>
+ <div class="rel" style="margin-top:12px;font-size:12px"><b class="n m">3</b>☐ 이용약관 동의(필수)<br>☐ 개인정보 수집·이용 동의(필수)</div>
+ <div class="warn rel" style="margin-top:10px"><b class="n m">4</b>만 14세 미만은 보호자 동의 후 학습할 수 있습니다.</div>
+ <div style="margin-top:14px"><span class="btn p" style="display:block;text-align:center">회원가입 신청</span></div></div></div></div></div><div class="desc"><h2>화면 요소</h2><ol><li><b class="n">1</b><span>계정 정보: 이름, 아이디(중복 확인), 비밀번호·확인, 생년월일</span></li><li><b class="n">2</b><span>학교 정보: 학교명, 학교급, 학년(오늘의 학습 기준)</span></li><li><b class="n">3</b><span>필수 약관 동의</span></li><li><b class="n">4</b><span>14세 미만 안내: CONSENT_PENDING으로 가입</span></li></ol><h2>업무 규칙·예외</h2><ul class="r"><li>· 아이디 4~20자 영문 소문자·숫자 또는 이메일</li><li>· 비밀번호 8~64자, 2종 이상 조합</li><li>· 신규 가입 허용 OFF면 가입 불가 안내</li><li>· 중복 제출 방지(Idempotency-Key)</li></ul><h2>관련 API</h2><span class="api">GET /api/auth/check-id</span><span class="api">POST /api/auth/signup/student</span></div></div></section><section class="spec" id="AU-03"><div class="sh"><div class="id">AU-03</div><div class="nm"><h1>학부모 회원가입</h1><p>보호자 계정을 신청한다</p></div><table><tr><td class="k">경로</td><td>/signup/parent</td></tr><tr><td class="k">사용자</td><td>비회원</td></tr><tr><td class="k">문서</td><td>11_화면컨텐츠.md</td></tr></table></div><div class="sb"><div class="canvas"><div class="br"><div class="bar"><i></i><i></i><i></i><span>dailystudy.kr/signup/parent</span></div><div class="pg" style="background:#F8FAFC"><div class="auth" style="width:520px"><h3>학부모 회원가입</h3>
+ <div class="col rel" style="margin-top:14px"><b class="n m">1</b><div class="fld">이름<div class="inp"></div></div><div class="row"><div class="grow"><div class="fld">아이디/이메일<div class="inp"></div></div></div><span class="btn s" style="margin-top:18px">중복 확인</span></div>
+ <div class="row"><div class="grow"><div class="fld">비밀번호<div class="inp"></div></div></div><div class="grow"><div class="fld">비밀번호 확인<div class="inp"></div></div></div></div><div class="fld">연락처<div class="inp">010-0000-0000</div></div></div>
+ <div class="rel" style="margin-top:12px;font-size:12px"><b class="n m">2</b>☐ 이용약관 동의(필수)<br>☐ 개인정보 수집·이용 동의(필수)</div>
+ <div class="note rel" style="margin-top:10px"><b class="n m">3</b>가입 후 자녀에게 받은 연결 코드를 계정 설정에서 입력하세요.</div>
+ <div style="margin-top:14px"><span class="btn p" style="display:block;text-align:center">회원가입 신청</span></div></div></div></div></div><div class="desc"><h2>화면 요소</h2><ol><li><b class="n">1</b><span>이름, 아이디(중복 확인), 비밀번호·확인, 연락처</span></li><li><b class="n">2</b><span>필수 약관 동의</span></li><li><b class="n">3</b><span>자녀 연결 안내 → 가입 후 PA-03</span></li></ol><h2>업무 규칙·예외</h2><ul class="r"><li>· 연락처 형식 검증</li><li>· 가입 후 PA-01로 이동, 연결된 자녀 없음 상태 안내</li></ul><h2>관련 API</h2><span class="api">GET /api/auth/check-id</span><span class="api">POST /api/auth/signup/parent</span></div></div></section><section class="spec" id="AU-04"><div class="sh"><div class="id">AU-04</div><div class="nm"><h1>아이디 찾기</h1><p>이메일 인증으로 아이디를 확인한다</p></div><table><tr><td class="k">경로</td><td>/find-id</td></tr><tr><td class="k">사용자</td><td>비회원</td></tr><tr><td class="k">문서</td><td>11_화면컨텐츠.md</td></tr></table></div><div class="sb"><div class="canvas"><div class="br"><div class="bar"><i></i><i></i><i></i><span>dailystudy.kr/find-id</span></div><div class="pg" style="background:#F8FAFC"><div class="auth"><h3>아이디 찾기</h3>
+ <div class="col rel" style="margin-top:14px"><b class="n m">1</b><div class="fld">이름<div class="inp"></div></div><div class="row"><div class="grow"><div class="fld">가입 이메일<div class="inp"></div></div></div><span class="btn s" style="margin-top:18px">인증번호 받기</span></div></div>
+ <div class="row rel" style="margin-top:10px"><b class="n m">2</b><div class="grow"><div class="fld">인증번호<div class="inp">6자리 · 04:52</div></div></div><span class="btn s" style="margin-top:18px">확인</span></div>
+ <div class="card rel" style="margin-top:14px;text-align:center"><b class="n m">3</b>회원님의 아이디는<br><b style="font-size:16px">min***@ex***.com</b></div>
+ <span class="btn p" style="display:block;text-align:center">로그인하기</span></div></div></div></div><div class="desc"><h2>화면 요소</h2><ol><li><b class="n">1</b><span>이름 + 가입 이메일 입력, 인증번호 발송</span></li><li><b class="n">2</b><span>인증번호 6자리 입력, 남은 시간 표시</span></li><li><b class="n">3</b><span>마스킹된 아이디 표시</span></li></ol><h2>업무 규칙·예외</h2><ul class="r"><li>· 인증번호 5분 유효, 5회 오입력 시 재발송 필요</li><li>· 일치 계정이 없어도 동일 문구로 안내(계정 존재 노출 방지)</li></ul><h2>관련 API</h2><span class="api">POST /api/auth/verification</span><span class="api">POST /api/auth/verification/confirm</span><span class="api">POST /api/auth/find-id</span></div></div></section><section class="spec" id="AU-05"><div class="sh"><div class="id">AU-05</div><div class="nm"><h1>비밀번호 찾기</h1><p>본인 확인 후 비밀번호를 재설정한다</p></div><table><tr><td class="k">경로</td><td>/find-password</td></tr><tr><td class="k">사용자</td><td>비회원</td></tr><tr><td class="k">문서</td><td>11_화면컨텐츠.md</td></tr></table></div><div class="sb"><div class="canvas"><div class="br"><div class="bar"><i></i><i></i><i></i><span>dailystudy.kr/find-password</span></div><div class="pg" style="background:#F8FAFC"><div class="auth"><h3>비밀번호 찾기</h3>
+ <div class="row rel" style="margin-top:14px"><b class="n m">1</b><div class="grow"><div class="fld">아이디/이메일<div class="inp"></div></div></div><span class="btn s" style="margin-top:18px">인증번호 받기</span></div>
+ <div class="row rel" style="margin-top:10px"><b class="n m">2</b><div class="grow"><div class="fld">인증번호<div class="inp"></div></div></div><span class="btn s" style="margin-top:18px">본인 확인</span></div>
+ <div class="col rel" style="margin-top:14px"><b class="n m">3</b><div class="fld">새 비밀번호<div class="inp"></div></div><div class="fld">새 비밀번호 확인<div class="inp"></div></div></div>
+ <span class="btn p" style="display:block;text-align:center;margin-top:14px">비밀번호 재설정</span></div></div></div></div><div class="desc"><h2>화면 요소</h2><ol><li><b class="n">1</b><span>아이디/이메일 입력 후 인증번호 발송</span></li><li><b class="n">2</b><span>인증번호 확인 → 일회용 확인 토큰 발급</span></li><li><b class="n">3</b><span>본인 확인 후 새 비밀번호 입력 영역 활성화</span></li></ol><h2>업무 규칙·예외</h2><ul class="r"><li>· 재설정 시 기존 로그인 세션(리프레시 토큰) 전부 폐기</li><li>· 완료 후 AU-01로 이동</li></ul><h2>관련 API</h2><span class="api">POST /api/auth/verification</span><span class="api">POST /api/auth/verification/confirm</span><span class="api">POST /api/auth/reset-password</span></div></div></section><section class="spec" id="AD-00"><div class="sh"><div class="id">AD-00</div><div class="nm"><h1>관리자 로그인</h1><p>관리자 전용 로그인</p></div><table><tr><td class="k">경로</td><td>/admin/login</td></tr><tr><td class="k">사용자</td><td>관리자</td></tr><tr><td class="k">문서</td><td>11_화면컨텐츠.md</td></tr></table></div><div class="sb"><div class="canvas"><div class="br"><div class="bar"><i></i><i></i><i></i><span>dailystudy.kr/admin/login</span></div><div class="pg" style="background:#F8FAFC"><div class="auth"><h3>Daily Study 관리자</h3>
+ <div class="col rel" style="margin-top:14px"><b class="n m">1</b><div class="fld">아이디<div class="inp"></div></div><div class="fld">비밀번호<div class="inp"></div></div></div>
+ <span class="btn p rel" style="display:block;text-align:center;margin-top:16px"><b class="n m">2</b>로그인</span>
+ <p class="sub rel" style="margin-top:12px;text-align:center"><b class="n m">3</b>비밀번호 분실 시 다른 관리자에게 초기화를 요청하세요.</p></div></div></div></div><div class="desc"><h2>화면 요소</h2><ol><li><b class="n">1</b><span>아이디, 비밀번호</span></li><li><b class="n">2</b><span>ADMIN 역할만 로그인 → AD-01</span></li><li><b class="n">3</b><span>가입·찾기 링크 없음</span></li></ol><h2>업무 규칙·예외</h2><ul class="r"><li>· 관리자 로그인은 감사 로그 기록</li><li>· 로그인 실패 잠금 정책은 AU-01과 동일</li></ul><h2>관련 API</h2><span class="api">POST /api/admin/auth/login</span></div></div></section></body></html>
