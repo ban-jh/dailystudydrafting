@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>A안 관리자 반려 사유 팝업</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+</style>
+</helmet>
+<div style="position: relative; min-height: 800px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #111827; background: #F5F7FB; display: flex">
+<aside style="width: 240px; background: #FFFFFF; border-right: 1px solid #E3E8F0"></aside>
+<div style="flex: 1; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 24px; font-weight: 700">2. 일차함수와 그래프 · 검수</span>
+<div style="height: 120px; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px"></div>
+<div style="height: 360px; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px"></div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="dialog" aria-modal="true" aria-labelledby="aa-dlg-t" style="width: 100%; max-width: 520px; background: #FFFFFF; border-radius: 16px; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(15,23,42,.25)">
+<div style="padding: 24px 28px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="aa-dlg-t" style="margin: 0; font-size: 20px; font-weight: 700">콘텐츠 반려</h2>
+<p style="margin: 0; font-size: 14px; color: #4B5563">중2 수학 · 비상교육 · 2. 일차함수와 그래프 v3</p>
+</div>
+<button aria-label="닫기" style="width: 40px; height: 40px; border: 0; background: transparent; border-radius: 8px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="padding: 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 14px; font-weight: 500; padding: 0 0 10px">반려 항목</legend>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 15px"><input type="checkbox" checked style="width: 18px; height: 18px">문항 정답 또는 해설 오류</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 15px"><input type="checkbox" style="width: 18px; height: 18px">교과서 범위를 벗어남</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 15px"><input type="checkbox" checked style="width: 18px; height: 18px">필수 구성 누락</label>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">반려 사유 <span style="font-weight: 400; color: #4B5563">(필수, 작성자에게 전달됩니다)</span>
+<textarea style="min-height: 110px; border: 1px solid #CBD3E1; border-radius: 10px; padding: 12px; font: inherit; font-size: 14px; line-height: 1.6; color: #111827; resize: vertical">기본 7번 해설의 기울기 계산이 틀렸습니다. 심화 문제 2개를 추가해 주세요.</textarea></label>
+<p style="margin: 0; font-size: 13px; color: #4B5563; background: #F5F7FB; border-radius: 8px; padding: 10px 12px">반려해도 학생에게는 기존 승인 버전 v2가 계속 제공됩니다.</p>
+</div>
+<div style="padding: 16px 28px 24px; border-top: 1px solid #EEF1F6; display: flex; justify-content: flex-end; gap: 10px">
+<button style="height: 46px; padding: 0 20px; border: 1px solid #CBD3E1; background: #FFFFFF; border-radius: 10px; font: inherit; font-size: 15px; color: #111827">취소</button>
+<button style="height: 46px; padding: 0 22px; border: 0; background: #B42318; color: #FFFFFF; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700">반려하기</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

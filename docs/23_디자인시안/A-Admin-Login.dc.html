@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>A안 관리자 로그인</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#EEF1F6}
+</style>
+</helmet>
+<div style="min-height: 800px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #111827; background: #EEF1F6; display: flex; align-items: center; justify-content: center; padding: 48px 24px">
+<div style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px">
+<div style="width: 36px; height: 36px; border-radius: 10px; background: #2357E8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"></path><path d="M9 10h7M9 14h5"></path></svg></div>
+<span style="font-size: 21px; font-weight: 700">Daily Study</span>
+<span style="font-size: 13px; font-weight: 700; color: #FFFFFF; background: #111827; border-radius: 6px; padding: 4px 8px">Admin</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 8px 24px rgba(17,24,39,.06)">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">관리자 로그인</h1>
+<p style="margin: 0; font-size: 14px; color: #4B5563">관리자 역할 계정만 로그인할 수 있습니다.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="aa-email" style="font-size: 14px; font-weight: 500">이메일</label>
+<input id="aa-email" type="email" value="ops@dailystudy.kr" style="height: 46px; border: 1px solid #CBD3E1; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px; color: #111827">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="aa-pw" style="font-size: 14px; font-weight: 500">비밀번호</label>
+<input id="aa-pw" type="password" value="password1" style="height: 46px; border: 2px solid #C2410C; border-radius: 10px; padding: 0 13px; font: inherit; font-size: 15px">
+<span style="font-size: 13px; color: #B42318">이메일 또는 비밀번호가 맞지 않습니다. (2/5회)</span>
+</div>
+<button style="height: 50px; border: 0; border-radius: 12px; background: #111827; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700">로그인</button>
+</div>
+<p style="margin: 0; text-align: center; font-size: 13px; line-height: 1.6; color: #4B5563">비밀번호를 잊었다면 다른 관리자에게 초기화를 요청하세요.<br>모든 관리자 작업은 감사 로그에 기록됩니다.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

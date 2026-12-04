@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B안 관리자 학습 정보 목록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#1E5A47}a:hover{color:#123D30}
+td,th{padding:15px 12px;border-bottom:1px solid #EFE7D6;text-align:left;white-space:nowrap}
+</style>
+</helmet>
+<div style="min-height: 940px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #2A2620; background: #FAF6EE">
+<header style="background: #1E5A47; color: #F3EFE4; padding: 0 32px; min-height: 60px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<span style="font-family: 'Gowun Batang', serif; font-size: 20px; font-weight: 700">Daily Study <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 500; color: #C9DCD3">관리자</span></span>
+<nav style="display: flex; gap: 4px; font-size: 14px; flex-wrap: wrap">
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">운영 홈</a>
+<a href="#" style="padding: 8px 12px; border-radius: 4px; background: #F3EFE4; color: #1E5A47; font-weight: 700; text-decoration: none">학습 정보</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">과목·교과서·챕터</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">일일 스케줄</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">공휴일</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">사용자</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">서비스 설정</a>
+</nav>
+</div>
+<span style="font-size: 14px">박지수 ▾</span>
+</header>
+<main style="max-width: 1180px; margin: 0 auto; padding: 36px 24px 48px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<h1 style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 32px; font-weight: 700">학습 정보</h1>
+<span style="font-size: 15px; color: #4A4338">중학교 2학년 · 수학 · 전체 교과서 · <a href="#">조건 바꾸기</a></span>
+</div>
+<nav style="display: flex; gap: 22px; border-bottom: 1px solid #E6DDCB; font-size: 15px; flex-wrap: wrap">
+<a href="#" style="padding: 12px 0; border-bottom: 3px solid #2A2620; color: #2A2620; font-weight: 700; text-decoration: none">전체 24</a>
+<a href="#" style="padding: 12px 0; color: #5E564A; text-decoration: none">생성 중 1</a>
+<a href="#" style="padding: 12px 0; color: #5E564A; text-decoration: none">누락 있음 2</a>
+<a href="#" style="padding: 12px 0; color: #1E5A47; font-weight: 700; text-decoration: none">검수 대기 3</a>
+<a href="#" style="padding: 12px 0; color: #5E564A; text-decoration: none">반려 1</a>
+<a href="#" style="padding: 12px 0; color: #5E564A; text-decoration: none">승인 16</a>
+<a href="#" style="padding: 12px 0; color: #5E564A; text-decoration: none">사용 중지 1</a>
+</nav>
+<div style="background: #FFFDF8; border: 1px solid #E6DDCB; border-radius: 6px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px">
+<thead style="color: #5E564A; font-size: 13px"><tr><th>챕터</th><th>교과서</th><th>자료</th><th>기초·기본·심화</th><th>AI</th><th>상태</th><th>스케줄</th><th>수정</th><th></th></tr></thead>
+<tbody>
+<tr><td style="font-family: 'Gowun Batang', serif; font-weight: 700">1. 유리수와 순환소수</td><td>비상교육</td><td>1</td><td>3 · 10 · 5</td><td>완료</td><td style="color: #1E5A47; font-weight: 700">승인</td><td>가능</td><td>11.28</td><td><a href="#">편집</a></td></tr>
+<tr style="background: #F4EFE3"><td style="font-family: 'Gowun Batang', serif; font-weight: 700">2. 일차함수와 그래프</td><td>비상교육</td><td>1</td><td>3 · 10 · <b style="color: #9A3D2A">3</b></td><td>완료</td><td style="font-weight: 700">검수 대기</td><td style="color: #5E564A">불가</td><td>12.04</td><td><a href="#" style="font-weight: 700">검수하기 →</a></td></tr>
+<tr><td style="font-family: 'Gowun Batang', serif; font-weight: 700">2. 일차함수와 그래프</td><td>천재교육</td><td>1</td><td>3 · 10 · 5</td><td>완료</td><td style="font-weight: 700">검수 대기</td><td style="color: #5E564A">불가</td><td>12.03</td><td><a href="#" style="font-weight: 700">검수하기 →</a></td></tr>
+<tr><td style="font-family: 'Gowun Batang', serif; font-weight: 700">3. 일차함수와 일차방정식</td><td>비상교육</td><td style="color: #9A3D2A; font-weight: 700">0</td><td>0 · 0 · 0</td><td>생성 중</td><td style="color: #5E564A">작성 중</td><td style="color: #5E564A">불가</td><td>12.04</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-family: 'Gowun Batang', serif; font-weight: 700">4. 연립방정식의 활용</td><td>공통</td><td>1</td><td>3 · <b style="color: #9A3D2A">6</b> · 5</td><td>완료</td><td style="color: #5E564A">누락 있음</td><td style="color: #5E564A">불가</td><td>12.02</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-family: 'Gowun Batang', serif; font-weight: 700">5. 부등식의 성질</td><td>비상교육</td><td>1</td><td>3 · 10 · 5</td><td>완료</td><td style="color: #9A3D2A; font-weight: 700">반려</td><td style="color: #5E564A">불가</td><td>12.01</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-family: 'Gowun Batang', serif; font-weight: 700">6. 도형의 닮음</td><td>비상교육</td><td>1</td><td>3 · 10 · 5</td><td>완료</td><td style="color: #1E5A47; font-weight: 700">승인</td><td>가능</td><td>11.25</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-family: 'Gowun Batang', serif; font-weight: 700; border-bottom: 0">7. 확률의 뜻</td><td style="border-bottom: 0">공통</td><td style="border-bottom: 0">1</td><td style="border-bottom: 0">3 · 10 · 5</td><td style="border-bottom: 0">완료</td><td style="color: #5E564A; border-bottom: 0">사용 중지</td><td style="color: #5E564A; border-bottom: 0">불가</td><td style="border-bottom: 0">11.20</td><td style="border-bottom: 0"><a href="#">편집</a></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; justify-content: center; gap: 18px; font-size: 15px"><a href="#" style="text-decoration: none">← 이전</a><b>1</b><a href="#">2</a><a href="#">3</a><a href="#" style="text-decoration: none">다음 →</a></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

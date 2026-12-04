@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B안 답안 제출 확인 팝업</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#FAF6EE}
+</style>
+</helmet>
+<div style="position: relative; min-height: 800px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #2A2620; background: #FAF6EE">
+<header style="max-width: 1040px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; border-bottom: 1px solid #E6DDCB">
+<span style="font-family: 'Gowun Batang', serif; font-size: 19px; font-weight: 700">일차함수와 그래프 · 기본 문제</span>
+<span style="font-size: 15px; color: #5E564A">10 / 10</span>
+</header>
+<main style="max-width: 760px; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="height: 6px; background: #E6DDCB; border-radius: 3px"></div>
+<p style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 22px; line-height: 1.6">10. 두 점 (1, 2), (3, 6)을 지나는 일차함수의 식은?</p>
+<div style="height: 50px; border: 1px solid #CFC3AB; border-radius: 4px; background: #FFFFFF"></div>
+<div style="height: 50px; border: 2px solid #1E5A47; border-radius: 4px; background: #E3EFE9"></div>
+<div style="height: 50px; border: 1px solid #CFC3AB; border-radius: 4px; background: #FFFFFF"></div>
+<div style="height: 50px; border: 1px solid #CFC3AB; border-radius: 4px; background: #FFFFFF"></div>
+</main>
+<div style="position: absolute; inset: 0; background: rgba(42,38,32,.5); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="dialog" aria-modal="true" aria-labelledby="b-dlg-t" style="width: 100%; max-width: 460px; background: #FFFDF8; border: 1px solid #E6DDCB; border-radius: 6px; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 24px 48px rgba(42,38,32,.25)">
+<h2 id="b-dlg-t" style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 26px; font-weight: 700">이대로 제출할까요?</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4338">비어 있는 문항이 있어요. 제출하면 빈 문항은 오답으로 채점되고, 정답과 해설이 공개돼요.</p>
+<div style="border-top: 1px dashed #D9CCB3; border-bottom: 1px dashed #D9CCB3; padding: 14px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="font-size: 14px; color: #5E564A">풀지 않은 문항</span>
+<a href="#" style="font-size: 16px; font-weight: 700; color: #9A3D2A">4번</a>
+<a href="#" style="font-size: 16px; font-weight: 700; color: #9A3D2A">9번</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button style="height: 52px; border: 0; background: #1E5A47; color: #FFFDF8; border-radius: 4px; font: inherit; font-size: 16px; font-weight: 700">제출하기</button>
+<button style="height: 52px; border: 1px solid #CFC3AB; background: transparent; border-radius: 4px; font: inherit; font-size: 16px; color: #2A2620">빈 문항 먼저 풀기</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

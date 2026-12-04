@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B안 관리자 운영 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#1E5A47}a:hover{color:#123D30}
+</style>
+</helmet>
+<div style="min-height: 940px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #2A2620; background: #FAF6EE">
+<header style="background: #1E5A47; color: #F3EFE4; padding: 0 32px; min-height: 60px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<span style="font-family: 'Gowun Batang', serif; font-size: 20px; font-weight: 700">Daily Study <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 500; color: #C9DCD3">관리자</span></span>
+<nav style="display: flex; gap: 4px; font-size: 14px; flex-wrap: wrap">
+<a href="#" style="padding: 8px 12px; border-radius: 4px; background: #F3EFE4; color: #1E5A47; font-weight: 700; text-decoration: none">운영 홈</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">학습 정보</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">과목·교과서·챕터</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">일일 스케줄</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">공휴일</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">사용자</a>
+<a href="#" style="padding: 8px 12px; color: #F3EFE4; text-decoration: none">서비스 설정</a>
+</nav>
+</div>
+<span style="font-size: 14px">박지수 ▾</span>
+</header>
+<main style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid #2A2620; padding-bottom: 16px">
+<h1 style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 34px; font-weight: 700">오늘의 운영</h1>
+<span style="font-size: 15px; color: #5E564A">2026. 12. 4. 금요일</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0; background: #FFFDF8; border: 1px solid #E6DDCB; border-radius: 6px">
+<a href="#" style="flex: 1 1 200px; padding: 22px 24px; border-right: 1px solid #EFE7D6; text-decoration: none; color: #2A2620; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #5E564A">검수 대기</span><span style="font-family: 'Gowun Batang', serif; font-size: 34px; font-weight: 700; color: #1E5A47">7</span></a>
+<a href="#" style="flex: 1 1 200px; padding: 22px 24px; border-right: 1px solid #EFE7D6; text-decoration: none; color: #2A2620; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #5E564A">누락 있음</span><span style="font-family: 'Gowun Batang', serif; font-size: 34px; font-weight: 700; color: #9A3D2A">4</span></a>
+<a href="#" style="flex: 1 1 200px; padding: 22px 24px; border-right: 1px solid #EFE7D6; text-decoration: none; color: #2A2620; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #5E564A">AI 생성 중</span><span style="font-family: 'Gowun Batang', serif; font-size: 34px; font-weight: 700">2</span></a>
+<a href="#" style="flex: 1 1 200px; padding: 22px 24px; text-decoration: none; color: #2A2620; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #5E564A">반려</span><span style="font-family: 'Gowun Batang', serif; font-size: 34px; font-weight: 700">1</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section style="flex: 3 1 440px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 8px; font-family: 'Gowun Batang', serif; font-size: 22px; font-weight: 700">해야 할 일</h2>
+<div style="display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #E6DDCB; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #FFFDF8; background: #9A3D2A; border-radius: 3px; padding: 4px 8px">긴급</span><span style="flex: 1 1 240px; font-size: 16px">중3 오늘 스케줄이 아직 게시되지 않았어요 (임시 저장 2건)</span><a href="#" style="font-size: 14px; font-weight: 700">게시하러 가기</a></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #E6DDCB; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #1E5A47; border: 1px solid #1E5A47; border-radius: 3px; padding: 3px 7px">내일</span><span style="flex: 1 1 240px; font-size: 16px">12/5 중2·중3 편성이 비어 있어요</span><a href="#" style="font-size: 14px; font-weight: 700">편성하기</a></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #E6DDCB; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #1E5A47; border: 1px solid #1E5A47; border-radius: 3px; padding: 3px 7px">검수</span><span style="flex: 1 1 240px; font-size: 16px">중2 수학 2. 일차함수와 그래프 v3 외 6건</span><a href="#" style="font-size: 14px; font-weight: 700">검수하기</a></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #E6DDCB; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 700; color: #5E564A; border: 1px solid #A79C88; border-radius: 3px; padding: 3px 7px">계정</span><span style="flex: 1 1 240px; font-size: 16px">보호자 동의 대기 학생 3명</span><a href="#" style="font-size: 14px; font-weight: 700">사용자 관리</a></div>
+</section>
+<section style="flex: 2 1 300px; background: #FFFDF8; border: 1px solid #E6DDCB; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 20px; font-weight: 700">오늘 게시 현황</h2>
+<div style="display: flex; justify-content: space-between; font-size: 15px; padding: 8px 0; border-bottom: 1px dashed #E6DDCB"><span>중1 · 3건</span><span style="color: #1E5A47; font-weight: 700">게시됨</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; padding: 8px 0; border-bottom: 1px dashed #E6DDCB"><span>중2 · 4건</span><span style="color: #1E5A47; font-weight: 700">게시됨</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; padding: 8px 0; border-bottom: 1px dashed #E6DDCB"><span>중3 · 2건</span><span style="color: #9A3D2A; font-weight: 700">미게시</span></div>
+<p style="margin: 4px 0 0; font-size: 13px; color: #5E564A">게시 중 공지 · 12/7 서비스 점검 안내</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

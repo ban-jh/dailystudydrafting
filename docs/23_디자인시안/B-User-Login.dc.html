@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B안 사용자 로그인</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#1E5A47}a:hover{color:#123D30}
+</style>
+</helmet>
+<div style="min-height: 800px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #2A2620; background: #FAF6EE; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 24px; gap: 28px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="font-family: 'Gowun Batang', serif; font-size: 40px; font-weight: 700; color: #1E5A47">Daily Study</span>
+<p style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 18px; color: #5E564A">하루 한 장, 내 교과서로 차근차근</p>
+</div>
+<div style="width: 100%; max-width: 440px; background: #FFFDF8; border: 1px solid #E6DDCB; border-radius: 6px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; background-image: repeating-linear-gradient(#FFFDF8 0 31px, #F1EADB 31px 32px)">
+<div style="display: flex; border-bottom: 1px solid #E6DDCB">
+<button style="flex: 1; height: 48px; border: 0; border-bottom: 3px solid #1E5A47; background: transparent; font: inherit; font-size: 16px; font-weight: 700; color: #1E5A47">학생</button>
+<button style="flex: 1; height: 48px; border: 0; background: transparent; font: inherit; font-size: 16px; color: #5E564A">학부모</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="b-email" style="font-size: 14px; font-weight: 500">이메일</label>
+<input id="b-email" type="email" value="haneul@example.com" style="height: 48px; border: 1px solid #CFC3AB; border-radius: 4px; padding: 0 14px; font: inherit; font-size: 15px; color: #2A2620; background: #FFFFFF">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="b-pw" style="font-size: 14px; font-weight: 500">비밀번호</label>
+<input id="b-pw" type="password" value="password1" style="height: 48px; border: 1px solid #CFC3AB; border-radius: 4px; padding: 0 14px; font: inherit; font-size: 15px; background: #FFFFFF">
+</div>
+<button style="height: 52px; border: 0; border-radius: 4px; background: #1E5A47; color: #FFFDF8; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0.02em">로그인</button>
+<a href="#" style="align-self: center; font-size: 14px">비밀번호를 잊으셨나요?</a>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 15px; color: #5E564A">
+<span>처음이신가요?</span>
+<a href="#" style="font-weight: 700">학생으로 가입</a>
+<span aria-hidden="true">·</span>
+<a href="#" style="font-weight: 700">학부모로 가입</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

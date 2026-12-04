@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>C안 관리자 학습 정보 목록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#121212}a:hover{color:#3346D3}
+td,th{padding:14px 12px;border-top:2px solid #E9EBF0;text-align:left;white-space:nowrap}
+</style>
+</helmet>
+<div style="min-height: 940px; box-sizing: border-box; font-family: 'IBM Plex Sans KR', sans-serif; color: #121212; background: #F4F5F7; display: flex; flex-wrap: wrap">
+<aside style="flex: 1 1 220px; max-width: 240px; background: #14161B; color: #DDE0E6; padding: 22px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; margin-left: 8px; font-size: 17px; font-weight: 700; background: #FFD23F; color: #121212; padding: 3px 9px; border-radius: 7px">Daily Study</span>
+<nav style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">운영 홈</a>
+<a href="#" style="padding: 11px 12px; border-radius: 8px; background: #FFD23F; color: #121212; font-weight: 700; text-decoration: none">학습 정보 목록</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">과목·교과서·챕터</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">일일 학습 스케줄</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">공휴일 관리</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">사용자 관리</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">서비스 설정</a>
+</nav>
+</aside>
+<main style="flex: 999 1 640px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<h1 style="margin: 0; font-size: 32px; font-weight: 700">학습 정보 목록</h1>
+<a href="#" style="height: 44px; padding: 0 16px; border: 2px solid #121212; border-radius: 12px; background: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center; text-decoration: none">과목·교과서·챕터 관리</a>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<button style="height: 42px; padding: 0 14px; border: 2px solid #121212; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #121212">중학교 ▾</button>
+<button style="height: 42px; padding: 0 14px; border: 2px solid #121212; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #121212">2학년 ▾</button>
+<button style="height: 42px; padding: 0 14px; border: 2px solid #121212; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #121212">수학 ▾</button>
+<button style="height: 42px; padding: 0 14px; border: 2px solid #121212; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #121212">교과서 전체 ▾</button>
+<label style="flex: 1 1 200px; display: flex"><span style="position: absolute; left: -9999px">챕터 검색</span><input placeholder="챕터 이름 검색" style="flex: 1; height: 42px; border: 2px solid #121212; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 14px"></label>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button style="height: 38px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #121212; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700">전체 24</button>
+<button style="height: 38px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #FFFFFF; font: inherit; font-size: 14px; color: #121212">생성 중 1</button>
+<button style="height: 38px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #FFFFFF; font: inherit; font-size: 14px; color: #121212">누락 2</button>
+<button style="height: 38px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #FFD23F; font: inherit; font-size: 14px; font-weight: 700; color: #121212">검수 대기 3</button>
+<button style="height: 38px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #FFFFFF; font: inherit; font-size: 14px; color: #121212">반려 1</button>
+<button style="height: 38px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #FFFFFF; font: inherit; font-size: 14px; color: #121212">승인 16</button>
+<button style="height: 38px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #FFFFFF; font: inherit; font-size: 14px; color: #121212">중지 1</button>
+</div>
+<div style="background: #FFFFFF; border: 2px solid #121212; border-radius: 14px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead style="font-size: 13px; background: #14161B; color: #F4F5F7"><tr><th style="border-top: 0">챕터</th><th style="border-top: 0">교과서</th><th style="border-top: 0">자료</th><th style="border-top: 0">기초/기본/심화</th><th style="border-top: 0">AI</th><th style="border-top: 0">검수</th><th style="border-top: 0">스케줄</th><th style="border-top: 0">수정</th><th style="border-top: 0"></th></tr></thead>
+<tbody>
+<tr><td style="font-weight: 700">1. 유리수와 순환소수</td><td>비상교육</td><td>1</td><td>3 / 10 / 5</td><td>완료</td><td><span style="font-weight: 700; background: #121212; color: #FFFFFF; border-radius: 6px; padding: 3px 8px">승인</span></td><td>가능</td><td>11.28</td><td><a href="#">편집</a></td></tr>
+<tr style="background: #FFF6D1"><td style="font-weight: 700">2. 일차함수와 그래프</td><td>비상교육</td><td>1</td><td>3 / 10 / <b style="color: #B42318">3</b></td><td>완료</td><td><span style="font-weight: 700; background: #FFD23F; border: 2px solid #121212; border-radius: 6px; padding: 1px 7px">검수 대기</span></td><td style="color: #4B5060">불가</td><td>12.04</td><td><a href="#" style="font-weight: 700">검수 →</a></td></tr>
+<tr><td style="font-weight: 700">2. 일차함수와 그래프</td><td>천재교육</td><td>1</td><td>3 / 10 / 5</td><td>완료</td><td><span style="font-weight: 700; background: #FFD23F; border: 2px solid #121212; border-radius: 6px; padding: 1px 7px">검수 대기</span></td><td style="color: #4B5060">불가</td><td>12.03</td><td><a href="#" style="font-weight: 700">검수 →</a></td></tr>
+<tr><td style="font-weight: 700">3. 일차함수와 일차방정식</td><td>비상교육</td><td style="color: #B42318; font-weight: 700">0</td><td>0 / 0 / 0</td><td>생성 중</td><td style="color: #4B5060">작성 중</td><td style="color: #4B5060">불가</td><td>12.04</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-weight: 700">4. 연립방정식의 활용</td><td>공통</td><td>1</td><td>3 / <b style="color: #B42318">6</b> / 5</td><td>완료</td><td style="color: #4B5060">누락 있음</td><td style="color: #4B5060">불가</td><td>12.02</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-weight: 700">5. 부등식의 성질</td><td>비상교육</td><td>1</td><td>3 / 10 / 5</td><td>완료</td><td><span style="font-weight: 700; color: #B42318; border: 2px solid #B42318; border-radius: 6px; padding: 1px 7px">반려</span></td><td style="color: #4B5060">불가</td><td>12.01</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-weight: 700">6. 도형의 닮음</td><td>비상교육</td><td>1</td><td>3 / 10 / 5</td><td>완료</td><td><span style="font-weight: 700; background: #121212; color: #FFFFFF; border-radius: 6px; padding: 3px 8px">승인</span></td><td>가능</td><td>11.25</td><td><a href="#">편집</a></td></tr>
+<tr><td style="font-weight: 700">7. 확률의 뜻</td><td>공통</td><td>1</td><td>3 / 10 / 5</td><td>완료</td><td style="color: #4B5060">사용 중지</td><td style="color: #4B5060">불가</td><td>11.20</td><td><a href="#">편집</a></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; flex-wrap: wrap; gap: 8px"><span style="color: #4B5060">24건 중 1–8</span><span style="display: flex; gap: 6px"><button style="width: 38px; height: 38px; border: 2px solid #121212; border-radius: 10px; background: #FFD23F; font: inherit; font-weight: 700; color: #121212">1</button><button style="width: 38px; height: 38px; border: 2px solid #121212; border-radius: 10px; background: #FFFFFF; font: inherit; color: #121212">2</button><button style="width: 38px; height: 38px; border: 2px solid #121212; border-radius: 10px; background: #FFFFFF; font: inherit; color: #121212">3</button></span></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

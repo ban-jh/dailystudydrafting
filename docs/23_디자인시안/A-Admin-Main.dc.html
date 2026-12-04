@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>A안 관리자 운영 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+a{color:#2357E8}a:hover{color:#1A43B8}
+</style>
+</helmet>
+<div style="min-height: 940px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #111827; background: #F5F7FB; display: flex; flex-wrap: wrap">
+<aside style="flex: 1 1 232px; max-width: 260px; background: #FFFFFF; border-right: 1px solid #E3E8F0; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 4px 8px">
+<div style="width: 30px; height: 30px; border-radius: 8px; background: #2357E8"></div>
+<span style="font-size: 17px; font-weight: 700">Daily Study</span>
+<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #111827; border-radius: 5px; padding: 3px 6px">Admin</span>
+</div>
+<nav style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<a href="#" style="padding: 11px 12px; border-radius: 8px; background: #E8EEFE; font-weight: 700; text-decoration: none">운영 홈</a>
+<span style="padding: 14px 12px 6px; font-size: 12px; font-weight: 700; color: #4B5563">콘텐츠</span>
+<a href="#" style="padding: 11px 12px; color: #374151; text-decoration: none">학습 정보 목록</a>
+<a href="#" style="padding: 11px 12px; color: #374151; text-decoration: none">과목·교과서·챕터</a>
+<a href="#" style="padding: 11px 12px; color: #374151; text-decoration: none">일일 학습 스케줄</a>
+<span style="padding: 14px 12px 6px; font-size: 12px; font-weight: 700; color: #4B5563">운영</span>
+<a href="#" style="padding: 11px 12px; color: #374151; text-decoration: none">공휴일 관리</a>
+<a href="#" style="padding: 11px 12px; color: #374151; text-decoration: none">사용자 관리</a>
+<a href="#" style="padding: 11px 12px; color: #374151; text-decoration: none">서비스 설정</a>
+</nav>
+</aside>
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+<header style="height: 64px; background: #FFFFFF; border-bottom: 1px solid #E3E8F0; padding: 0 32px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 14px; color: #4B5563">2026년 12월 4일 (금)</span>
+<span style="font-size: 14px; font-weight: 500">운영자 박지수 ▾</span>
+</header>
+<main style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">운영 홈</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<a href="#" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #111827"><span style="font-size: 14px; color: #4B5563">검수 대기</span><span style="font-size: 30px; font-weight: 700; color: #2357E8">7</span><span style="font-size: 13px; color: #4B5563">검수하러 가기 →</span></a>
+<a href="#" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #111827"><span style="font-size: 14px; color: #4B5563">누락 있음</span><span style="font-size: 30px; font-weight: 700; color: #B45309">4</span><span style="font-size: 13px; color: #4B5563">필수 구성 부족</span></a>
+<a href="#" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #111827"><span style="font-size: 14px; color: #4B5563">AI 생성 중</span><span style="font-size: 30px; font-weight: 700">2</span><span style="font-size: 13px; color: #4B5563">실패 0건</span></a>
+<a href="#" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #111827"><span style="font-size: 14px; color: #4B5563">반려</span><span style="font-size: 30px; font-weight: 700">1</span><span style="font-size: 13px; color: #4B5563">수정 필요</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 3 1 420px; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 18px; font-weight: 700">오늘 스케줄 게시 현황</h2><a href="#" style="font-size: 14px">스케줄 편성 →</a></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #EEF1F6; font-size: 15px"><span style="width: 64px; font-weight: 700">중1</span><span style="flex: 1; color: #374151">수학 · 과학 · 영어 3건</span><span style="font-size: 13px; font-weight: 700; color: #0F7B4F; background: #E6F4EC; border-radius: 6px; padding: 5px 9px">게시됨</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #EEF1F6; font-size: 15px"><span style="width: 64px; font-weight: 700">중2</span><span style="flex: 1; color: #374151">수학 · 과학 · 영어 · 수학(복습) 4건</span><span style="font-size: 13px; font-weight: 700; color: #0F7B4F; background: #E6F4EC; border-radius: 6px; padding: 5px 9px">게시됨</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #EEF1F6; font-size: 15px"><span style="width: 64px; font-weight: 700">중3</span><span style="flex: 1; color: #374151">임시 저장 2건</span><span style="font-size: 13px; font-weight: 700; color: #B45309; background: #FFF4E0; border-radius: 6px; padding: 5px 9px">미게시</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #EEF1F6; font-size: 15px"><span style="width: 64px; font-weight: 700; color: #4B5563">12/5</span><span style="flex: 1; color: #374151">내일 편성 · 중1 3 · 중2 0 · 중3 0</span><span style="font-size: 13px; font-weight: 700; color: #4B5563; background: #F1F4F9; border-radius: 6px; padding: 5px 9px">편성 필요</span></div>
+</section>
+<section style="flex: 2 1 300px; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">최근 관리자 작업</h2>
+<div style="display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-top: 1px solid #EEF1F6"><span style="font-size: 14px"><b>승인</b> · 중2 수학 2. 일차함수와 그래프 v3</span><span style="font-size: 13px; color: #4B5563">박지수 · 오늘 09:12</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-top: 1px solid #EEF1F6"><span style="font-size: 14px"><b>게시</b> · 12/4 중2 스케줄</span><span style="font-size: 13px; color: #4B5563">박지수 · 오늘 08:40</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-top: 1px solid #EEF1F6"><span style="font-size: 14px"><b>반려</b> · 중1 과학 4. 빛과 파동 v1</span><span style="font-size: 13px; color: #4B5563">이도윤 · 어제 17:05</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-top: 1px solid #EEF1F6"><span style="font-size: 14px"><b>공지 게시</b> · 12/7 서비스 점검 안내</span><span style="font-size: 13px; color: #4B5563">이도윤 · 어제 15:30</span></div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>C안 관리자 학습자료 편집</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#121212}a:hover{color:#3346D3}
+</style>
+</helmet>
+<div style="min-height: 1080px; box-sizing: border-box; font-family: 'IBM Plex Sans KR', sans-serif; color: #121212; background: #F4F5F7; display: flex; flex-wrap: wrap">
+<aside style="flex: 1 1 220px; max-width: 240px; background: #14161B; color: #DDE0E6; padding: 22px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; margin-left: 8px; font-size: 17px; font-weight: 700; background: #FFD23F; color: #121212; padding: 3px 9px; border-radius: 7px">Daily Study</span>
+<nav style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">운영 홈</a>
+<a href="#" style="padding: 11px 12px; border-radius: 8px; background: #FFD23F; color: #121212; font-weight: 700; text-decoration: none">학습 정보 목록</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">과목·교과서·챕터</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">일일 학습 스케줄</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">공휴일 관리</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">사용자 관리</a>
+<a href="#" style="padding: 11px 12px; color: #DDE0E6; text-decoration: none">서비스 설정</a>
+</nav>
+</aside>
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+<div style="background: #FFFFFF; border-bottom: 2px solid #121212; padding: 20px 32px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 500; color: #4B5060">학습 정보 목록 / 중2 · 수학 · 비상교육</span>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">2. 일차함수와 그래프</h1>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700">
+<span style="border: 2px solid #121212; border-radius: 6px; padding: 2px 8px">v3 작성 중</span>
+<span style="background: #FFD23F; border: 2px solid #121212; border-radius: 6px; padding: 2px 8px">검수 대기</span>
+<span style="color: #B42318; border: 2px solid #B42318; border-radius: 6px; padding: 2px 8px">누락 · 심화 2문항</span>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button style="height: 44px; padding: 0 16px; border: 2px solid #121212; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; color: #121212">미리보기</button>
+<button style="height: 44px; padding: 0 18px; border: 2px solid #121212; border-radius: 10px; background: #121212; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700">저장</button>
+</div>
+</div>
+<nav style="display: flex; gap: 6px; font-size: 15px; font-weight: 700">
+<a href="#" style="padding: 10px 16px; background: #FFD23F; border: 2px solid #121212; border-bottom: 0; border-radius: 10px 10px 0 0; text-decoration: none">학습자료</a>
+<a href="#" style="padding: 10px 16px; text-decoration: none; color: #4B5060">문제 18</a>
+<a href="#" style="padding: 10px 16px; text-decoration: none; color: #4B5060">AI 생성</a>
+<a href="#" style="padding: 10px 16px; text-decoration: none; color: #4B5060">검수</a>
+</nav>
+</div>
+<main style="padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">제목<input value="y = ax + b의 그래프" style="height: 46px; border: 2px solid #121212; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">본문 · 마크다운 + LaTeX
+<textarea style="min-height: 300px; border: 2px solid #121212; border-radius: 10px; padding: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 400; line-height: 1.7; color: #121212; background: #FFFFFF; resize: vertical">## y = ax + b는 직선이다
+
+일차함수 $y = ax + b$의 그래프는 **직선**입니다.
+- $a$ : 기울기 (x가 1 늘 때 y의 증가량)
+- $b$ : y절편 (y축과 만나는 점)
+
+![y = 2x - 3 그래프](graph-1.png)
+
+기울기 $= \dfrac{y\text{의 증가량}}{x\text{의 증가량}}$</textarea></label>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: #FFFFFF; border: 2px dashed #121212; border-radius: 10px; padding: 14px">
+<span style="font-size: 14px; font-weight: 700">graph-1.png</span><span style="font-size: 13px; color: #4B5060">182KB · 대체 텍스트 입력됨</span><button style="margin-left: auto; height: 38px; padding: 0 12px; border: 2px solid #121212; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; color: #121212">그림 추가 (5MB 이하)</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">출처<input value="비상교육 중학 수학 2, 143~147쪽 재구성" style="height: 46px; border: 2px solid #121212; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400"></label>
+</section>
+<section style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 2px solid #121212; border-radius: 14px; box-shadow: 6px 6px 0 #121212; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; background: #14161B; color: #FFD23F; border-radius: 6px; padding: 3px 8px">학생 화면 미리보기</span>
+<h2 style="margin: 0; font-size: 22px; font-weight: 700">y = ax + b는 직선이다</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.8">일차함수 y = ax + b의 그래프는 <b>직선</b>입니다.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8"><li>a : 기울기 (x가 1 늘 때 y의 증가량)</li><li>b : y절편 (y축과 만나는 점)</li></ul>
+<svg width="100%" height="150" viewBox="0 0 240 150" role="img" aria-label="y = 2x - 3 그래프 미리보기"><path d="M20 75H220M120 5V145" stroke="#121212" stroke-width="2"></path><path d="M85 145L155 5" stroke="#3346D3" stroke-width="4" stroke-linecap="round"></path><circle cx="120" cy="120" r="6" fill="#FFD23F" stroke="#121212" stroke-width="2"></circle></svg>
+<p style="margin: 0; font-size: 15px">기울기 = (y의 증가량) ÷ (x의 증가량)</p>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

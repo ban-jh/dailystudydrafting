@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>A안 답안 제출 확인 팝업</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F5F7FB}
+</style>
+</helmet>
+<div style="position: relative; min-height: 800px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #111827; background: #F5F7FB">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E8F0; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 17px; font-weight: 700">2. 일차함수와 그래프 · 기본 문제</span>
+<span style="font-size: 15px; color: #4B5563">10 / 10</span>
+</header>
+<main style="max-width: 860px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">1</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">2</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">3</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #FFFFFF; border: 1px solid #CBD3E1; display: flex; align-items: center; justify-content: center; font-size: 14px">4</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">5</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">6</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">7</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">8</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #FFFFFF; border: 1px solid #CBD3E1; display: flex; align-items: center; justify-content: center; font-size: 14px">9</span>
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #2357E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">10</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 18px; line-height: 1.6">10. 두 점 (1, 2), (3, 6)을 지나는 일차함수의 식은?</p>
+<div style="height: 46px; border: 1px solid #CBD3E1; border-radius: 10px"></div>
+<div style="height: 46px; border: 2px solid #2357E8; background: #E8EEFE; border-radius: 10px"></div>
+<div style="height: 46px; border: 1px solid #CBD3E1; border-radius: 10px"></div>
+<div style="height: 46px; border: 1px solid #CBD3E1; border-radius: 10px"></div>
+</div>
+</main>
+<div style="position: absolute; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="dialog" aria-modal="true" aria-labelledby="a-dlg-t" style="width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 20px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 20px 50px rgba(15,23,42,.25)">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #FFF4E0; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="a-dlg-t" style="margin: 0; font-size: 22px; font-weight: 700">답안을 제출할까요?</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #374151">아직 풀지 않은 문항이 <b>2개</b> 있어요. 제출하면 풀지 않은 문항은 오답으로 처리되고, 정답과 해설을 볼 수 있어요.</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700; color: #B45309; background: #FFF4E0; border-radius: 8px; padding: 8px 12px">4번</span>
+<span style="font-size: 14px; font-weight: 700; color: #B45309; background: #FFF4E0; border-radius: 8px; padding: 8px 12px">9번</span>
+</div>
+<div style="display: flex; gap: 10px">
+<button style="flex: 1; height: 50px; border: 1px solid #CBD3E1; background: #FFFFFF; border-radius: 12px; font: inherit; font-size: 15px; color: #111827">계속 풀기</button>
+<button style="flex: 1; height: 50px; border: 0; background: #2357E8; color: #FFFFFF; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 700">제출하기</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

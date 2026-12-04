@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>C안 사용자 로그인</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F4F1EA}
+a{color:#121212}a:hover{color:#3346D3}
+</style>
+</helmet>
+<div style="min-height: 800px; box-sizing: border-box; font-family: 'IBM Plex Sans KR', sans-serif; color: #121212; background: #F4F1EA; padding: 40px 32px; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 22px; font-weight: 700; background: #FFD23F; border: 2px solid #121212; padding: 6px 12px; border-radius: 8px">Daily Study</span>
+<a href="#" style="font-size: 15px; font-weight: 700">학부모이신가요?</a>
+</header>
+<main style="flex: 1; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center; max-width: 1120px; width: 100%; margin: 0 auto">
+<section style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 56px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">오늘 할 공부,<br><span style="background: #FFD23F; padding: 0 8px; border-radius: 6px">딱 한 챕터.</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; max-width: 440px">내 교과서에 맞춰 매일 준비되는 개념과 문제. 로그인하고 바로 시작하세요.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 15px; font-weight: 700; border: 2px solid #121212; border-radius: 30px; padding: 8px 16px; background: #FFFFFF">수학</span>
+<span style="font-size: 15px; font-weight: 700; border: 2px solid #121212; border-radius: 30px; padding: 8px 16px; background: #FFFFFF">과학</span>
+<span style="font-size: 15px; font-weight: 700; border: 2px solid #121212; border-radius: 30px; padding: 8px 16px; background: #FFFFFF">영어</span>
+<span style="font-size: 15px; font-weight: 700; border: 2px solid #121212; border-radius: 30px; padding: 8px 16px; background: #FFFFFF">국어</span>
+</div>
+</section>
+<section style="flex: 1 1 380px; max-width: 440px; background: #FFFFFF; border: 2px solid #121212; border-radius: 16px; box-shadow: 8px 8px 0 #121212; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700">로그인</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="c-email" style="font-size: 15px; font-weight: 700">이메일</label>
+<input id="c-email" type="email" value="haneul@example.com" style="height: 52px; border: 2px solid #121212; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 16px; color: #121212">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="c-pw" style="font-size: 15px; font-weight: 700">비밀번호</label>
+<input id="c-pw" type="password" value="password1" style="height: 52px; border: 2px solid #121212; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 16px">
+</div>
+<button style="height: 56px; border: 2px solid #121212; border-radius: 12px; background: #FFD23F; color: #121212; font: inherit; font-size: 18px; font-weight: 700; box-shadow: 4px 4px 0 #121212">로그인 →</button>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 500">
+<a href="#">비밀번호 찾기</a>
+<span style="display: flex; gap: 14px"><a href="#">학생 가입</a><a href="#">학부모 가입</a></span>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

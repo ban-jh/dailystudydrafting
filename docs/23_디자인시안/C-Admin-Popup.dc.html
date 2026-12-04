@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>C안 관리자 반려 사유 팝업</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F4F5F7}
+</style>
+</helmet>
+<div style="position: relative; min-height: 800px; box-sizing: border-box; font-family: 'IBM Plex Sans KR', sans-serif; color: #121212; background: #F4F5F7; display: flex">
+<aside style="width: 240px; background: #14161B"></aside>
+<div style="flex: 1; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 28px; font-weight: 700">2. 일차함수와 그래프 · 검수</span>
+<div style="height: 140px; background: #FFFFFF; border: 2px solid #121212; border-radius: 14px"></div>
+<div style="height: 380px; background: #FFFFFF; border: 2px solid #121212; border-radius: 14px"></div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(20,22,27,.7); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div role="dialog" aria-modal="true" aria-labelledby="ca-dlg-t" style="width: 100%; max-width: 540px; background: #FFFFFF; border: 2px solid #121212; border-radius: 18px; box-shadow: 8px 8px 0 #B42318; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden">
+<div style="background: #B42318; color: #FFFFFF; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h2 id="ca-dlg-t" style="margin: 0; font-size: 22px; font-weight: 700">콘텐츠 반려</h2>
+<button aria-label="닫기" style="width: 40px; height: 40px; border: 2px solid #FFFFFF; background: transparent; border-radius: 10px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 15px; font-weight: 700">중2 수학 · 비상교육 · 2. 일차함수와 그래프 v3</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 700">반려 항목</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #121212; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700">정답·해설 오류</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #FFFFFF; font: inherit; font-size: 14px; color: #121212">교과서 범위 벗어남</button>
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border: 2px solid #121212; border-radius: 20px; background: #121212; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700">필수 구성 누락</button>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">반려 사유 (필수)
+<textarea style="min-height: 120px; border: 2px solid #121212; border-radius: 12px; padding: 12px; font: inherit; font-size: 15px; font-weight: 400; line-height: 1.6; color: #121212; resize: vertical">기본 7번 해설의 기울기 계산이 틀렸습니다. 심화 문제 2개를 추가해 주세요.</textarea></label>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; background: #F4F5F7; border-radius: 10px; padding: 10px 12px">학생에게는 기존 승인 버전 v2가 계속 제공됩니다. 이 작업은 감사 로그에 남습니다.</p>
+</div>
+<div style="padding: 0 24px 24px; display: flex; gap: 10px">
+<button style="flex: 1; height: 54px; border: 2px solid #121212; background: #FFFFFF; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 700; color: #121212">취소</button>
+<button style="flex: 1; height: 54px; border: 2px solid #121212; background: #B42318; color: #FFFFFF; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 700; box-shadow: 3px 3px 0 #121212">반려하기</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

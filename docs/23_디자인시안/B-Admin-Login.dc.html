@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B안 관리자 로그인</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+body{margin:0;background:#FAF6EE}
+</style>
+</helmet>
+<div style="min-height: 800px; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #2A2620; background: #FAF6EE; display: flex; flex-wrap: wrap">
+<section style="flex: 1 1 420px; background: #1E5A47; color: #F3EFE4; padding: 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<span style="font-family: 'Gowun Batang', serif; font-size: 26px; font-weight: 700">Daily Study</span>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; letter-spacing: 0.12em; color: #C9DCD3">ADMINISTRATION</span>
+<h1 style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 40px; font-weight: 700; line-height: 1.35">콘텐츠를 다듬고<br>하루치 학습을 편성합니다</h1>
+</div>
+<span style="font-size: 13px; color: #C9DCD3">모든 관리자 작업은 감사 로그에 기록됩니다.</span>
+</section>
+<section style="flex: 1 1 420px; padding: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 30px; font-weight: 700">관리자 로그인</h2>
+<p style="margin: 0; font-size: 14px; color: #5E564A">관리자 역할 계정만 이용할 수 있어요.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="ba-email" style="font-size: 14px; font-weight: 500">이메일</label>
+<input id="ba-email" type="email" value="ops@dailystudy.kr" style="height: 48px; border: 0; border-bottom: 2px solid #2A2620; background: transparent; padding: 0 2px; font: inherit; font-size: 16px; color: #2A2620">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="ba-pw" style="font-size: 14px; font-weight: 500">비밀번호</label>
+<input id="ba-pw" type="password" value="password1" style="height: 48px; border: 0; border-bottom: 2px solid #2A2620; background: transparent; padding: 0 2px; font: inherit; font-size: 16px">
+</div>
+<button style="height: 54px; border: 0; border-radius: 4px; background: #2A2620; color: #FAF6EE; font: inherit; font-size: 16px; font-weight: 700; margin-top: 8px">로그인</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5E564A">비밀번호 초기화는 다른 관리자에게 요청하세요. 5회 연속 실패 시 10분간 제한됩니다.</p>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
