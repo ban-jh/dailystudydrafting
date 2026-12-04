@@ -1,0 +1,14 @@
+# 로컬 개발: infra/docker-compose.yml 의 mariadb·redis·mailpit 을 띄운 뒤 실행한다.
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:5174
+
+logging:
+  level:
+    com.dailystudy: DEBUG

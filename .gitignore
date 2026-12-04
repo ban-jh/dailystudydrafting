@@ -1,5 +1,16 @@
 .DS_Store
 *.tmp
 *.bak
+*.log
 node_modules/
 .idea/
+*.iml
+
+# 빌드 산출물
+backend/target/
+frontend/*/dist/
+
+# 환경값·비밀값
+.env
+.env.*.local
+infra/.env

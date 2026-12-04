@@ -1,0 +1,28 @@
+{
+  "name": "dailystudy-frontend",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "user-web",
+    "admin-web"
+  ],
+  "scripts": {
+    "dev:user": "npm run dev -w user-web",
+    "dev:admin": "npm run dev -w admin-web",
+    "build": "npm run build -w user-web && npm run build -w admin-web",
+    "build:user": "npm run build -w user-web",
+    "build:admin": "npm run build -w admin-web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/tsconfig": "^0.9.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}

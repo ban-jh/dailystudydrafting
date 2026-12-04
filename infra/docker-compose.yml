@@ -1,0 +1,75 @@
+# Daily Study 로컬·서버 실행 구성
+#
+# 로컬 개발(DB·Redis·메일만):   docker compose up -d
+# 전체 시스템:                   docker compose --profile app up -d --build
+# 한 서비스만 다시 배포:         docker compose --profile app up -d --build admin-web
+#
+# 값은 infra/.env (infra/.env.example 복사) 에서 읽는다.
+name: dailystudy
+
+services:
+  mariadb:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-dailystudy}
+      MARIADB_USER: ${DB_USERNAME:-dailystudy}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-dailystudy}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      TZ: Asia/Seoul
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports: ["${DB_PORT:-3306}:3306"]
+    volumes: [mariadb-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["${REDIS_PORT:-6379}:6379"]
+    volumes: [redis-data:/data]
+
+  # 개발용 메일 수신함: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["1025:1025", "8025:8025"]
+
+  api:
+    profiles: [app]
+    build: ../backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-dailystudy}
+      DB_USERNAME: ${DB_USERNAME:-dailystudy}
+      DB_PASSWORD: ${DB_PASSWORD:-dailystudy}
+      REDIS_HOST: redis
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET 을 .env 에 설정하세요}
+    depends_on:
+      mariadb: { condition: service_healthy }
+      redis: { condition: service_started }
+    ports: ["${API_PORT:-8080}:8080"]
+
+  user-web:
+    profiles: [app]
+    build:
+      context: ..
+      dockerfile: frontend/user-web/Dockerfile
+    depends_on: [api]
+    ports: ["${USER_WEB_PORT:-8081}:80"]
+
+  admin-web:
+    profiles: [app]
+    build:
+      context: ..
+      dockerfile: frontend/admin-web/Dockerfile
+    depends_on: [api]
+    ports: ["${ADMIN_WEB_PORT:-8082}:80"]
+
+volumes:
+  mariadb-data:
+  redis-data:

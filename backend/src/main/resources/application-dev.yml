@@ -1,0 +1,6 @@
+# 개발 서버(스테이징). Swagger 노출.
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

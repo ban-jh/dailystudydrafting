@@ -1,0 +1,11 @@
+# 운영. 비밀값(DB, JWT_SECRET, 메일, LLM 키)은 모두 환경변수로 주입한다.
+spring:
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}

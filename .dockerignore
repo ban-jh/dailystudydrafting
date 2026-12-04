@@ -1,0 +1,11 @@
+# 프론트 이미지는 저장소 루트를 빌드 컨텍스트로 쓴다. 필요한 것만 보낸다.
+**/node_modules
+**/dist
+backend/target
+backup
+docs
+design
+.git
+.idea
+*.log
+.env

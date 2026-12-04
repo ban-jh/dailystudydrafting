@@ -1,0 +1,62 @@
+/*
+ * Daily Study 디자인 토큰 — A안 "클린 블루" (docs/23_디자인시안).
+ * 각 앱의 main.css 에서 `@import "tailwindcss"` 다음에 가져온다.
+ * 사용 예: bg-canvas, bg-surface, text-ink, text-muted, border-line, bg-primary, text-primary, bg-primary-soft, rounded-card
+ */
+@theme {
+  --font-sans: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* 바탕·면·선 */
+  --color-canvas: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-subtle: #f1f4f9;
+  --color-line: #e3e8f0;
+  --color-line-strong: #cbd3e1;
+
+  /* 글자 */
+  --color-ink: #111827;
+  --color-body: #374151;
+  --color-muted: #4b5563;
+
+  /* 주요색 */
+  --color-primary: #2357e8;
+  --color-primary-strong: #1a43b8;
+  --color-primary-soft: #e8eefe;
+  --color-primary-ink: #1a2f7a;
+
+  /* 상태색 (배경 soft + 글자) */
+  --color-success: #0f7b4f;
+  --color-success-soft: #e6f4ec;
+  --color-warning: #b45309;
+  --color-warning-soft: #fff4e0;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  /* 과목 색 */
+  --color-subject-math: #2357e8;
+  --color-subject-science: #0f7b4f;
+  --color-subject-english: #8a3fd1;
+
+  /* 모서리 */
+  --radius-control: 10px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-dialog: 20px;
+
+  /* 그림자 */
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.06);
+  --shadow-dialog: 0 20px 50px rgb(15 23 42 / 0.25);
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(35 87 232 / 0.45);
+    outline-offset: 2px;
+  }
+}
