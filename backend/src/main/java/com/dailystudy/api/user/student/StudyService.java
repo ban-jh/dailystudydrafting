@@ -40,7 +40,8 @@ public class StudyService {
     public enum TodayState { OK, CONSENT_PENDING, NO_COURSE, EMPTY }
 
     public record TodayItem(Long scheduleItemId, Long chapterId, String chapterTitle, Long subjectId, String subjectName,
-            Long textbookId, String textbookName, boolean completed, boolean moved, LocalDate originalDate) {
+            Long textbookId, String textbookName, boolean completed, boolean moved, LocalDate originalDate,
+            int materialCount, int questionCount) {
     }
 
     public record EventNotice(String eventType, String title, LocalDate startDate, LocalDate endDate) {
@@ -167,7 +168,8 @@ public class StudyService {
                 continue;
             }
             items.add(new TodayItem(r.scheduleItemId(), r.chapterId(), r.chapterTitle(), r.subjectId(), r.subjectName(),
-                    r.textbookId(), r.textbookName(), r.completed(), r.moved(), r.moved() ? r.originalDate() : null));
+                    r.textbookId(), r.textbookName(), r.completed(), r.moved(), r.moved() ? r.originalDate() : null,
+                    r.materialCount(), r.questionCount()));
         }
         int completed = (int) items.stream().filter(TodayItem::completed).count();
         return new TodayView(today, items.isEmpty() ? TodayState.EMPTY : TodayState.OK, items, completed, events, holiday);

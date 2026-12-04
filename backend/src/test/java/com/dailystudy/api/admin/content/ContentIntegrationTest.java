@@ -36,6 +36,8 @@ class ContentIntegrationTest extends IntegrationTest {
         long c2 = fx.chapter(subject, tb, "2. 방정식");
         long common = fx.chapter(subject, null, "공통 단원");
 
+        assertThat(data(doGet("/api/admin/chapters/" + c1, admin)).path("textbookName").asText()).isEqualTo("천재 수학");
+        doGet("/api/admin/chapters/999999", admin).andExpect(status().isNotFound());
         JsonNode list = data(doGet("/api/admin/subjects/" + subject + "/chapters?textbookId=" + tb, admin));
         assertThat(list.size()).isEqualTo(2);
         assertThat(data(doGet("/api/admin/subjects/" + subject + "/chapters?common=true", admin)).size()).isEqualTo(1);

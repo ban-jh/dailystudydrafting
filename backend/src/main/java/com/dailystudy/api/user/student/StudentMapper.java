@@ -26,10 +26,11 @@ public interface StudentMapper {
     /** 학생에게 배정된(게시된) 스케줄 항목. effectiveDate = 개인 조정 반영 날짜 */
     record AssignedItemRow(Long scheduleItemId, Long scheduleDayId, LocalDate originalDate, LocalDate effectiveDate,
             boolean moved, LocalTime publishTime, Integer sortOrder, Long chapterId, String chapterTitle, Long subjectId,
-            String subjectName, Long textbookId, String textbookName, boolean completed) {
+            String subjectName, Long textbookId, String textbookName, boolean completed, Integer materialCount,
+            Integer questionCount) {
     }
 
-    record OpenChapterRow(Long chapterId, String title, Integer sortOrder, Long textbookId, String textbookName,
+    record OpenChapterRow(Long chapterId, String title, String description, Integer sortOrder, Long textbookId, String textbookName,
             Long packageId, Integer version, Integer materialCount, Integer checkCount, Integer basicCount,
             Integer advancedCount, Integer attemptCount) {
     }
@@ -110,7 +111,9 @@ public interface StudentMapper {
                    d.PUBLISH_TIME, i.SORT_ORDER, c.CHAPTER_ID, c.TITLE AS CHAPTER_TITLE, s.SUBJECT_ID,
                    s.NAME AS SUBJECT_NAME, c.TEXTBOOK_ID, t.NAME AS TEXTBOOK_NAME,
                    EXISTS (SELECT 1 FROM QUIZ_ATTEMPT a WHERE a.STUDENT_ID = #{studentId}
-                           AND a.SCHEDULE_ITEM_ID = i.SCHEDULE_ITEM_ID AND a.QUESTION_SET = 'BASIC') AS COMPLETED
+                           AND a.SCHEDULE_ITEM_ID = i.SCHEDULE_ITEM_ID AND a.QUESTION_SET = 'BASIC') AS COMPLETED,
+                   (SELECT COUNT(*) FROM MATERIAL m WHERE m.PACKAGE_ID = cur.PACKAGE_ID) AS MATERIAL_COUNT,
+                   (SELECT COUNT(*) FROM QUESTION q WHERE q.PACKAGE_ID = cur.PACKAGE_ID) AS QUESTION_COUNT
             FROM SCHEDULE_ITEM i
             JOIN SCHEDULE_DAY d ON d.SCHEDULE_DAY_ID = i.SCHEDULE_DAY_ID AND d.STATUS = 'PUBLISHED' AND d.GRADE = #{grade}
             """ + SCOPE_JOIN + """
@@ -127,7 +130,9 @@ public interface StudentMapper {
                    d.PUBLISH_TIME, i.SORT_ORDER, c.CHAPTER_ID, c.TITLE AS CHAPTER_TITLE, s.SUBJECT_ID,
                    s.NAME AS SUBJECT_NAME, c.TEXTBOOK_ID, t.NAME AS TEXTBOOK_NAME,
                    EXISTS (SELECT 1 FROM QUIZ_ATTEMPT a WHERE a.STUDENT_ID = #{studentId}
-                           AND a.SCHEDULE_ITEM_ID = i.SCHEDULE_ITEM_ID AND a.QUESTION_SET = 'BASIC') AS COMPLETED
+                           AND a.SCHEDULE_ITEM_ID = i.SCHEDULE_ITEM_ID AND a.QUESTION_SET = 'BASIC') AS COMPLETED,
+                   (SELECT COUNT(*) FROM MATERIAL m WHERE m.PACKAGE_ID = cur.PACKAGE_ID) AS MATERIAL_COUNT,
+                   (SELECT COUNT(*) FROM QUESTION q WHERE q.PACKAGE_ID = cur.PACKAGE_ID) AS QUESTION_COUNT
             FROM SCHEDULE_ITEM i
             JOIN SCHEDULE_DAY d ON d.SCHEDULE_DAY_ID = i.SCHEDULE_DAY_ID AND d.STATUS = 'PUBLISHED' AND d.GRADE = #{grade}
             """ + SCOPE_JOIN + """
@@ -150,7 +155,7 @@ public interface StudentMapper {
 
     @Select("""
             <script>
-            SELECT c.CHAPTER_ID, c.TITLE, c.SORT_ORDER, c.TEXTBOOK_ID, t.NAME AS TEXTBOOK_NAME, cur.PACKAGE_ID, cur.VERSION,
+            SELECT c.CHAPTER_ID, c.TITLE, c.DESCRIPTION, c.SORT_ORDER, c.TEXTBOOK_ID, t.NAME AS TEXTBOOK_NAME, cur.PACKAGE_ID, cur.VERSION,
                    (SELECT COUNT(*) FROM MATERIAL m WHERE m.PACKAGE_ID = cur.PACKAGE_ID) AS MATERIAL_COUNT,
                    (SELECT COUNT(*) FROM QUESTION q WHERE q.PACKAGE_ID = cur.PACKAGE_ID AND q.QUESTION_SET = 'CHECK') AS CHECK_COUNT,
                    (SELECT COUNT(*) FROM QUESTION q WHERE q.PACKAGE_ID = cur.PACKAGE_ID AND q.QUESTION_SET = 'BASIC') AS BASIC_COUNT,

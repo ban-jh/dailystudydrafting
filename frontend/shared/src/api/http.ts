@@ -28,6 +28,8 @@ interface AuthHandlers {
   /** 리프레시 쿠키로 액세스 토큰을 다시 받는다. 성공하면 true */
   refresh: () => Promise<boolean>
   onUnauthorized: () => void
+  /** 503 MAINTENANCE: 점검 화면을 보여준다 */
+  onMaintenance?: () => void
 }
 
 let handlers: AuthHandlers | null = null
@@ -52,7 +54,10 @@ http.interceptors.response.use(
       original._retried = true
       if (await handlers.refresh()) return http(original)
     }
-    if (error.response?.status === 401) handlers?.onUnauthorized()
+    // 로그인·재발급 요청 자체의 401 은 화면이 처리한다(로그인 실패 안내, 세션 복구 실패)
+    const isAuthCall = /^\/(admin\/)?auth\//.test(original?.url ?? '')
+    if (error.response?.status === 401 && !isAuthCall) handlers?.onUnauthorized()
+    if (error.response?.status === 503 && body?.error === 'MAINTENANCE') handlers?.onMaintenance?.()
     return Promise.reject(toApiError(error))
   },
 )

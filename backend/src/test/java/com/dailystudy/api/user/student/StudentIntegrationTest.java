@@ -116,6 +116,9 @@ class StudentIntegrationTest extends IntegrationTest {
         registerCourse(token, tb1);
 
         assertThat(todayChapters(token)).containsExactly(chapterTb1, common);
+        JsonNode firstItem = data(doGet("/api/user/student/today", token)).path("items").get(0);
+        assertThat(firstItem.path("materialCount").asInt()).isEqualTo(1);
+        assertThat(firstItem.path("questionCount").asInt()).isEqualTo(9);
 
         // 챕터 학습: 정답·해설 없이 내려온다
         long itemId = fx.itemId(TODAY, GRADE, chapterTb1);

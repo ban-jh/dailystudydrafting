@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useSessionStore } from '@shared/auth/session'
 import BrandMark from '@shared/components/BrandMark.vue'
+import NoticeBanner from '@shared/components/NoticeBanner.vue'
 import { NAV_BY_ROLE, PROFILE_BY_ROLE } from '@/navigation'
 
 /** 사용자 공통 레이아웃: 상단 서비스명·역할별 메뉴·사용자 메뉴 (A안) */
@@ -12,7 +13,11 @@ const menuOpen = ref(false)
 const mobileNavOpen = ref(false)
 
 const role = computed(() => (session.role === 'PARENT' ? 'PARENT' : 'STUDENT'))
-const nav = computed(() => NAV_BY_ROLE[role.value])
+const nav = computed(() =>
+  session.menus.length > 0
+    ? session.menus.map((m) => ({ label: m.name, to: m.path }))
+    : NAV_BY_ROLE[role.value],
+)
 const initial = computed(() => session.user?.name.slice(0, 1) ?? '')
 
 async function logout() {
@@ -56,6 +61,7 @@ async function logout() {
         </nav>
       </div>
     </header>
+    <NoticeBanner />
     <main class="mx-auto max-w-[1120px] px-4 py-8 md:px-6 md:py-10">
       <RouterView />
     </main>

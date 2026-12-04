@@ -69,7 +69,7 @@ AD-03 콘텐츠 편집 화면은 학습자료·문제·AI 생성·검수 탭으�
 | GET | `/contents?schoolLevel=&grade=&subjectId=&textbookId=&status=` | 챕터별 콘텐츠 현황(자료·문항 수, AI·검수 상태, 스케줄 가능), 상태 필터로 검수 대기열 | AD-01 |
 | GET / POST / PUT | `/subjects?schoolLevel=&grade=&includeInactive=`, `/subjects/{id}` | 과목 CRUD(삭제 대신 비활성화) | AD-02 |
 | GET / POST / PUT | `/subjects/{id}/textbooks`, `/textbooks/{id}` | 교과서 CRUD(삭제 대신 비활성화) | AD-02 |
-| GET / POST / PUT | `/subjects/{id}/chapters?textbookId=&common=`, `/chapters/{id}` | 챕터 CRUD(교과서 또는 공통). textbookId=교과서 챕터, common=true=공통 챕터, 둘 다 없으면 과목 전체 | AD-02 |
+| GET / POST / PUT | `/subjects/{id}/chapters?textbookId=&common=`, `/chapters/{id}`(GET 은 챕터 상세) | 챕터 CRUD(교과서 또는 공통). textbookId=교과서 챕터, common=true=공통 챕터, 둘 다 없으면 과목 전체 | AD-02 |
 | PUT | `/subjects/{id}/chapters/order?textbookId=` | 교과서(없으면 공통) 안 챕터 정렬 변경(body: chapterIds 전체) | AD-02 |
 | GET | `/chapters/{id}/packages` | 콘텐츠 버전 목록 | AD-03 |
 | POST | `/chapters/{id}/packages` | 새 버전(수동 작성 또는 copyFromPackageId 복사). 챕터에 작성·검수 중 버전은 하나만 | AD-03 |

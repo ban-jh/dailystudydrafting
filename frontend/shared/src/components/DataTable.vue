@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="T extends Record<string, unknown>">
+<script setup lang="ts" generic="T extends object">
 /**
  * 목록 화면 공통 표 (12_개발기준: 데이터 테이블(필터·페이지)).
  * - 불러오는 중 / 오류 / 빈 목록 상태를 표 자리에 보여준다.
@@ -35,6 +35,10 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{ rowClick: [row: T]; retry: [] }>()
+
+function cell(row: T, key: string): unknown {
+  return (row as Record<string, unknown>)[key]
+}
 
 const alignClass = { left: 'text-left', center: 'text-center', right: 'text-right' }
 
@@ -81,14 +85,14 @@ function onRowKey(e: KeyboardEvent, row: T) {
             <td :colspan="columns.length" class="px-4 py-10 text-center text-muted">불러오는 중…</td>
           </tr>
           <template v-else>
-            <tr v-for="row in rows" :key="String(row[rowKey])"
+            <tr v-for="row in rows" :key="String(cell(row, rowKey))"
               :tabindex="clickable ? 0 : undefined"
               class="border-b border-line last:border-b-0"
               :class="clickable ? 'cursor-pointer hover:bg-primary-soft/50 focus-visible:bg-primary-soft/50' : ''"
               @click="clickable && emit('rowClick', row)" @keydown="onRowKey($event, row)">
               <td v-for="col in columns" :key="col.key" class="px-4 py-3 text-body tabular-nums"
                 :class="alignClass[col.align ?? 'left']">
-                <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]">{{ row[col.key] ?? '-' }}</slot>
+                <slot :name="`cell-${col.key}`" :row="row" :value="cell(row, col.key)">{{ cell(row, col.key) ?? '-' }}</slot>
               </td>
             </tr>
           </template>

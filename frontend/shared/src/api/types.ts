@@ -45,9 +45,36 @@ export type ApiErrorCode =
 
 export type Role = 'STUDENT' | 'PARENT' | 'ADMIN'
 
+export type AccountStatus = 'ACTIVE' | 'CONSENT_PENDING' | 'SUSPENDED' | 'WITHDRAWN'
+
 export interface SessionUser {
   userId: number
+  email?: string
   name: string
   role: Role
-  status: 'ACTIVE' | 'CONSENT_PENDING' | 'SUSPENDED'
+  status: AccountStatus
+}
+
+/** GET /api/{user|admin}/menus — 역할·권한이 반영된 메뉴 트리 */
+export interface MenuNode {
+  menuCode: string
+  name: string
+  path: string
+  actions: string[]
+  children: MenuNode[]
+}
+
+export interface NoticeItem {
+  noticeId: number
+  title: string
+  body: string
+  startAt: string | null
+  endAt: string | null
+}
+
+export interface ServiceStatus {
+  maintenance: boolean
+  signupEnabled: boolean
+  notices: NoticeItem[]
+  serverTime: string
 }

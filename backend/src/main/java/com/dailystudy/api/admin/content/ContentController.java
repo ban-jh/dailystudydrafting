@@ -196,6 +196,12 @@ public class ContentController {
         return ApiResponse.ok(curriculum.chapters(id, textbookId, common, includeInactive));
     }
 
+    @MenuAccess(value = "AD-02")
+    @GetMapping("/chapters/{id}")
+    public ApiResponse<ChapterRow> chapter(@PathVariable long id) {
+        return ApiResponse.ok(curriculum.chapter(id));
+    }
+
     @MenuAccess(value = "AD-02", action = Action.CREATE)
     @PostMapping("/subjects/{id}/chapters")
     public ApiResponse<ChapterRow> createChapter(@AuthenticationPrincipal AuthUser user, @PathVariable long id,

@@ -1,8 +1,8 @@
 import type { Role } from '@shared/api/types'
 
 /**
- * 역할별 상단 메뉴. 개발 2단계에서 GET /api/user/menus 응답으로 바꾼다(12_개발기준 4장).
- * 그 전까지는 docs/메뉴구조도.md 기준의 고정값을 쓴다.
+ * 역할별 상단 메뉴. 로그인 후에는 GET /api/user/menus(역할·권한 반영) 응답을 쓰고,
+ * 응답이 없을 때(개발용 가짜 로그인 등)만 이 고정값을 쓴다(docs/메뉴구조도.md).
  */
 export const NAV_BY_ROLE: Record<Exclude<Role, 'ADMIN'>, { label: string; to: string }[]> = {
   STUDENT: [

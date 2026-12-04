@@ -1,6 +1,6 @@
 /**
- * 관리자 사이드 메뉴. 개발 2단계에서 GET /api/admin/menus 응답(메뉴 권한 반영)으로 바꾼다.
- * 그 전까지는 docs/메뉴구조도.md 기준의 고정값을 쓴다.
+ * 관리자 사이드 메뉴. 로그인 후에는 GET /api/admin/menus(메뉴 권한 반영) 응답을 쓰고,
+ * 응답이 없을 때(개발용 가짜 로그인 등)만 이 고정값을 쓴다.
  */
 export const ADMIN_NAV: { group: string; items: { label: string; to: string }[] }[] = [
   {
