@@ -9,7 +9,7 @@ RUN mvn -B -q package -DskipTests
 FROM eclipse-temurin:17-jre
 ENV TZ=Asia/Seoul
 WORKDIR /app
-RUN useradd --system --uid 1001 app
+RUN useradd --system --uid 1001 app && mkdir -p /app/data/uploads && chown -R app /app/data
 COPY --from=build /src/target/dailystudy-api.jar app.jar
 USER app
 EXPOSE 8080

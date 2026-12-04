@@ -1,0 +1,23 @@
+# 통합 테스트. DB·Redis 접속 정보는 Testcontainers(@ServiceConnection)가 넣는다.
+spring:
+  flyway:
+    clean-disabled: true
+  mail:
+    host: localhost
+    port: 3025
+
+app:
+  admin-init:
+    email: ""
+    password: ""
+  auth:
+    cookie-secure: false
+  storage:
+    local-dir: ./target/test-uploads
+  ai:
+    api-key: ""
+    worker-enabled: false
+
+logging:
+  level:
+    com.dailystudy: INFO

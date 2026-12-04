@@ -14,3 +14,7 @@ frontend/*/dist/
 .env
 .env.*.local
 infra/.env
+
+# 로컬 업로드 파일
+backend/data/
+data/uploads/

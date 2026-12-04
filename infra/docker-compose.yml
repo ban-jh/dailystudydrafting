@@ -48,7 +48,15 @@ services:
       REDIS_HOST: redis
       MAIL_HOST: ${MAIL_HOST:-mailpit}
       MAIL_PORT: ${MAIL_PORT:-1025}
-      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET 을 .env 에 설정하세요}
+      JWT_SECRET: ${JWT_SECRET:-}  # 비어 있으면 prod 프로필 기동이 실패한다(application-prod.yml)
+      ADMIN_INITIAL_EMAIL: ${ADMIN_INITIAL_EMAIL:-}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-true}
+      STORAGE_LOCAL_DIR: /app/data/uploads
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+      AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-50}
+    volumes: [uploads:/app/data/uploads]
     depends_on:
       mariadb: { condition: service_healthy }
       redis: { condition: service_started }
@@ -73,3 +81,4 @@ services:
 volumes:
   mariadb-data:
   redis-data:
+  uploads:      # 학습자료 이미지(파일럿은 로컬 디스크 볼륨, 백업 대상)

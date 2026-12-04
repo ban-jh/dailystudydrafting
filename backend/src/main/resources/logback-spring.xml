@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Spring Boot 기본 콘솔 로그에 마스킹만 더한다.
+  %m / %msg / %message 변환기를 MaskingMessageConverter 로 바꿔서, 기본 패턴(logging.pattern.console)을
+  그대로 쓰면서 이메일·전화번호·비밀번호·토큰을 가린다. 컨테이너 로그는 콘솔(stdout)로 모은다.
+-->
+<configuration>
+    <conversionRule conversionWord="m" class="com.dailystudy.api.common.logging.MaskingMessageConverter"/>
+    <conversionRule conversionWord="msg" class="com.dailystudy.api.common.logging.MaskingMessageConverter"/>
+    <conversionRule conversionWord="message" class="com.dailystudy.api.common.logging.MaskingMessageConverter"/>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import StateMessage from '@shared/components/StateMessage.vue'
+import DataTable, { type DataTableColumn } from '@shared/components/DataTable.vue'
+import PaginationBar from '@shared/components/PaginationBar.vue'
 
 /**
  * AD-01 학습 정보 목록 — 화면 틀(A안).
@@ -18,7 +19,18 @@ const STATUS_FILTERS = [
 ] as const
 
 const status = ref<string>('')
-const columns = ['챕터', '교과서', '학습자료', '문항 기초/기본/심화', 'AI', '검수', '스케줄', '수정일', '']
+const page = ref(1)
+const columns: DataTableColumn[] = [
+  { key: 'chapterName', label: '챕터' },
+  { key: 'textbookName', label: '교과서' },
+  { key: 'materialCount', label: '학습자료', align: 'center' },
+  { key: 'questionCounts', label: '문항 기초/기본/심화', align: 'center' },
+  { key: 'aiStatus', label: 'AI', align: 'center' },
+  { key: 'reviewStatus', label: '검수', align: 'center' },
+  { key: 'schedulable', label: '스케줄', align: 'center' },
+  { key: 'updatedAt', label: '수정일', width: '120px' },
+]
+const rows: Record<string, unknown>[] = []
 </script>
 
 <template>
@@ -44,13 +56,10 @@ const columns = ['챕터', '교과서', '학습자료', '문항 기초/기본/�
       </div>
     </section>
 
-    <div class="overflow-x-auto rounded-[14px] border border-line bg-surface">
-      <table class="w-full border-collapse text-sm">
-        <thead class="bg-[#f8fafd] text-[13px] text-muted">
-          <tr><th v-for="c in columns" :key="c" class="px-3 py-3.5 text-left font-medium whitespace-nowrap">{{ c }}</th></tr>
-        </thead>
-      </table>
-    </div>
-    <StateMessage title="조건에 맞는 콘텐츠가 없습니다" description="콘텐츠 API가 연결되면 챕터별 학습자료·문항 수와 검수 상태가 표시됩니다." />
+    <DataTable :columns="columns" :rows="rows" row-key="chapterId" clickable
+      empty-title="조건에 맞는 콘텐츠가 없습니다"
+      empty-description="콘텐츠 API가 연결되면 챕터별 학습자료·문항 수와 검수 상태가 표시됩니다.">
+      <template #footer><PaginationBar v-model:page="page" :total-pages="0" /></template>
+    </DataTable>
   </div>
 </template>

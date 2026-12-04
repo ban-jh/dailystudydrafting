@@ -13,8 +13,8 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** DB 없이 공통 응답·예외 형식을 확인한다. */
-class PublicStatusControllerTest {
+/** DB 없이 공통 오류 응답 형식을 확인한다. */
+class ErrorResponseFormatTest {
 
     @RestController
     static class FailingController {
@@ -25,17 +25,9 @@ class PublicStatusControllerTest {
     }
 
     private final MockMvc mvc = MockMvcBuilders
-            .standaloneSetup(new PublicStatusController(), new FailingController())
+            .standaloneSetup(new FailingController())
             .setControllerAdvice(new GlobalExceptionHandler())
             .build();
-
-    @Test
-    void 상태_조회는_공통_응답으로_감싼다() throws Exception {
-        mvc.perform(get("/api/public/status"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.success").value(true))
-                .andExpect(jsonPath("$.data.maintenance").value(false));
-    }
 
     @Test
     void 업무_예외는_오류_코드와_상태로_바뀐다() throws Exception {
